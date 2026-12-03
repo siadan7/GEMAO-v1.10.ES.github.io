@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEMAO · Ayuda y funcionamiento</title>
+<meta name="description" content="Manual de ayuda y funcionamiento de GEMAO, Gestión de Mantenimiento por Ordenador. Versión 1.10.">
+<style>
+  :root{--ink:#163952;--ink2:#3E6078;--muted:#6E7A72;--line:#DDD9CC;--paper:#F1EFE7;--card:#FFFFFF;--lime:#FF9A57;--green:#5C8A2E}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.62;font-size:15px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:34px 22px 80px}
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:3px solid var(--ink);padding-bottom:15px;flex-wrap:wrap}
+  .brand{font-size:30px;font-weight:800;letter-spacing:.16em;line-height:1}
+  .brand span{color:#8EBB2E}
+  .sub{font-size:11.5px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .meta{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.7}
+  .meta strong{color:var(--ink)}
+  .hero{background:linear-gradient(135deg,#19271F,#101A15);color:#fff;border-radius:14px;padding:22px 24px;margin:22px 0 20px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(201,244,91,.16),transparent 66%)}
+  .hero h1{font-size:23px;letter-spacing:-.03em;margin:0 0 5px;font-weight:700}
+  .hero p{font-size:13px;color:rgba(255,255,255,.6);margin:0;max-width:600px;line-height:1.6}
+  .hero .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;position:relative;z-index:1}
+  .pill{font-size:10.5px;font-weight:600;border-radius:5px;padding:3px 8px;background:rgba(201,244,91,.11);border:1px solid rgba(201,244,91,.2);color:#D6EE9A}
+  .actions{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn:hover{background:#243329}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:#fff;border-color:#C3C0B2}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px 18px;margin:0 0 24px;box-shadow:0 1px 2px rgba(21,33,27,.04)}
+  .toc h2{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 9px;font-weight:700}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px;font-size:13.5px}
+  .toc li{margin:0 0 5px;break-inside:avoid}
+  .toc a{color:var(--ink);text-decoration:none;font-weight:500}
+  .toc a:hover{color:var(--green);text-decoration:underline}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:21px 23px;margin-bottom:15px;box-shadow:0 1px 2px rgba(21,33,27,.03);scroll-margin-top:14px}
+  h3{font-size:19px;letter-spacing:-.025em;margin:0 0 4px;font-weight:700;display:flex;align-items:center;gap:8px}
+  h3 .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:600;background:#EDF6FD;border:1px solid #D6E6F2;color:#607F96;border-radius:4px;padding:2px 6px;letter-spacing:0}
+  .kicker{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+  h4{font-size:14px;margin:18px 0 5px;color:#25382E;letter-spacing:-.01em;font-weight:700}
+  h4:first-of-type{margin-top:12px}
+  p{margin:0 0 8px}
+  ul,ol{padding-left:20px;margin:5px 0 10px}
+  li{margin-bottom:4px}
+  strong{color:var(--ink);font-weight:600}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#EDF6FD;border:1px solid #D6E6F2;border-radius:3px;padding:1px 5px;color:#3E4C44;letter-spacing:-.02em}
+  pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#11283B;color:#B9CCC0;border-radius:8px;padding:13px 15px;overflow-x:auto;line-height:1.55;margin:8px 0 12px;letter-spacing:-.01em}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;margin:8px 0 12px;display:block;overflow-x:auto}
+  th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 7px;font-weight:700;white-space:nowrap}
+  td{padding:6px 7px;border-bottom:1px solid #EFECE3;vertical-align:top;line-height:1.5}
+  td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .callout{border-radius:8px;padding:11px 13px;margin:11px 0;font-size:13px;line-height:1.55;background:#F4F9E7;border:1px solid #F3CFB4;color:#4F6026}
+  .callout strong{color:#3C4D1A}
+  .callout.warn{background:#FDF5E6;border-color:#F0E2C2;color:#7A5A1E}
+  .callout.warn strong{color:#634813}
+  .callout.info{background:#EEF4FA;border-color:#DBE7F2;color:#425C74}
+  .callout.info strong{color:#2E4457}
+  .callout.tip{background:#F5F0FB;border-color:#E5DCF5;color:#544372}
+  .callout.tip strong{color:#41305C}
+  .kbd{display:inline-block;background:#fff;border:1px solid #BDD6E9;border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink);margin:0 2px}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .foot strong{letter-spacing:.12em;font-size:11px}
+  .toplink{position:fixed;right:18px;bottom:18px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;text-decoration:none;font-size:17px;box-shadow:0 10px 24px -12px rgba(10,20,15,.6);z-index:5}
+  @media (max-width:640px){
+    .wrap{padding:22px 14px 60px}
+    .brand{font-size:24px}
+    .hero{padding:18px}
+    .hero h1{font-size:19px}
+    section{padding:16px 15px}
+    .toc ol{columns:1}
+    td:first-child{white-space:normal}
+  }
+  @media print{
+    :root{--paper:#fff;--card:#fff;--line:#ccc}
+    .actions,.toplink{display:none}
+    body{background:#fff;font-size:10.5pt}
+    .wrap{max-width:none;padding:0}
+    .hero{background:#fff;color:#111;border:2px solid #111;border-radius:0;padding:0 0 4mm;margin:0 0 5mm}
+    .hero::after{display:none}
+    .hero p,.hero .pill{color:#333}
+    .pill{border-color:#999;background:#fff}
+    .toc{display:none}
+    section{border:0;box-shadow:none;border-radius:0;padding:0;margin:0 0 6mm;break-inside:avoid-page}
+    h3{font-size:14pt;page-break-after:avoid}
+    h4{font-size:10.5pt;page-break-after:avoid}
+    table{display:table;overflow:visible;font-size:9pt}
+    pre{border:1px solid #bbb;background:#f7f7f7;color:#222;font-size:8.5pt}
+    .callout{border:1px solid #bbb;background:#fafafa;color:#333;font-size:9.5pt;break-inside:avoid}
+    .foot{page-break-before:avoid}
+    @page{margin:16mm}
+  }
+</style>
+
+<style id="manual-blue-theme">:root{--ink:#163952;--ink2:#3e6078;--muted:#607f96;--line:#cbdfea;--paper:#eef7fe;--card:#fff;--lime:#ff9a57;--green:#347faf}.brand span{color:#e77b32}.hero{background:linear-gradient(125deg,#e0f2ff,#cde7fa);color:#1c4665;border:1px solid #b9d6eb}.hero p{color:#507995}.hero .pill{background:#f7fbff77;border-color:#9fc8e3;color:#3d7197}.btn{background:#ff9a57;color:#61320f;border:1px solid #f08b47}.btn:hover{background:#ffad77}.callout{background:#e9f5ff;border-color:#bedbef;color:#426d8c}.callout strong{color:#2a618b}code{background:#eef7fe;border-color:#d1e4f2;color:#3a6686}h4{color:#2a618b}pre{background:#183c57;color:#d1eafb}.toplink{background:#ff9a57;color:#62300d}h3 .num{background:#edf6fd;border-color:#d3e7f4;color:#60849e}@media print{.hero{background:#fff;color:#111}.hero p{color:#333}}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="brand">GEMAO<span>.</span></div>
+      <div class="sub">Gestión de Mantenimiento por Ordenador</div>
+    </div>
+    <div class="meta">
+      <strong>Manual de ayuda y funcionamiento</strong><br>
+      Versión 1.10 · 26 capítulos · ayuda actualizada<br>
+      Español · Català · English
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Todo lo que necesitas saber para trabajar con GEMAO</h1>
+    <p>Guía completa de uso: puesta en marcha, partes de trabajo, maquinaria, repuestos con unidades, documentación por máquina y compartida, base de datos TXT, calendario, planes periódicos, informes, control del agua, cámaras y neveras con gráficas, copias guiadas y resolución de problemas.</p>
+    <div class="pills">
+      <span class="pill">HTML puro</span>
+      <span class="pill">Base de datos TXT</span>
+      <span class="pill">Carpetas conectadas</span>
+      <span class="pill">Sin servidor</span>
+      <span class="pill">Sin telemetría</span>
+      <span class="pill">ES · CA · EN</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" onclick="window.print()">Imprimir / Guardar en PDF</button>
+    <a class="btn ghost" href="#s1">Empezar a leer</a>
+    <a class="btn ghost" href="index.html">Abrir GEMAO</a>
+  </div>
+
+  <div class="toc">
+    <h2>Índice de contenidos</h2>
+    <ol>
+      <li><a href="#s1">Qué es GEMAO</a></li>
+      <li><a href="#s2">Puesta en marcha</a></li>
+      <li><a href="#s3">Maquinaria y planes</a></li>
+      <li><a href="#s4">Partes de trabajo</a></li>
+      <li><a href="#s5">Inventario y proveedores</a></li>
+      <li><a href="#s6">Documentación y carpetas</a></li>
+      <li><a href="#s7">Base de datos TXT</a></li>
+      <li><a href="#s8">Calendario e informes</a></li>
+      <li><a href="#s9">Atajos y rutina diaria</a></li>
+      <li><a href="#s10">Solución de problemas</a></li>
+      <li><a href="#s11">Preguntas frecuentes y glosario</a></li>
+      <li><a href="#s12">Buenas prácticas y seguridad</a></li>
+      <li><a href="#s13">Idiomas: español, catalán e inglés</a></li>
+      <li><a href="#s14">Control del agua · RD 3/2023</a></li>
+      <li><a href="#s15">Cámaras y neveras · temperaturas y gráficas</a></li>
+      <li><a href="#s16">Mantenimiento programado · periodicidades e informe por equipo</a></li>
+      <li><a href="#s17">Importación externa · equipos, proveedores, repuestos, partes y planes</a></li>
+      <li><a href="#s18">Buscar con tres caracteres · partes, operarios y proveedores</a></li>
+      <li><a href="#s19">Fabricantes desde el catálogo de proveedores</a></li>
+      <li><a href="#s20">Empresas compartidas, web y correo</a></li>
+      <li><a href="#s21">Entradas de compras y recepción de recambios</a></li>
+      <li><a href="#s22">Códigos automáticos en todas las altas</a></li>
+      <li><a href="#s23">Operarios: rellenar datos desde la empresa</a></li>
+      <li><a href="#s24">Artículos previstos en los planes periódicos</a></li>
+      <li><a href="#s25">Del plan periódico al parte de trabajo</a></li>
+      <li><a href="#s26">Unidades, comprobaciones y copias guiadas</a></li>
+    </ol>
+  </div>
+
+  <section id="s1">
+    <h3><span class="num">01</span>Qué es GEMAO</h3>
+    <p class="kicker">Un gestor de mantenimiento industrial completo que funciona íntegramente dentro de un archivo HTML.</p>
+    <p>GEMAO está pensado para un <strong>operario de mantenimiento</strong> que necesita controlar su maquinaria, registrar intervenciones, firmar partes, llevar repuestos y conservar la documentación técnica. No hay servidor, ni cuentas, ni telemetría: toda la información vive en tu equipo.</p>
+    <h4>Qué puedes hacer</h4>
+    <table>
+      <tbody>
+        <tr><td>Partes de trabajo</td><td>Registrar, editar, duplicar, firmar, imprimir y archivar cada intervención con coste real.</td></tr>
+        <tr><td>Maquinaria</td><td>Fichas técnicas con horómetro, criticidad, estado y planes de revisión por horas o por días, con equipos principales y componentes de un nivel.</td></tr>
+        <tr><td>Inventario</td><td>Repuestos con unidad base, stock mínimo, varias máquinas compatibles, proveedores, movimientos y pedido de reposición.</td></tr>
+        <tr><td>Mantenimiento programado</td><td>Planes periódicos con varias tareas, artículos previstos, comprobaciones, agenda y realizaciones.</td></tr>
+        <tr><td>Compras</td><td>Recepciones de material que suman stock tras revisión, con anulación e histórico.</td></tr>
+        <tr><td>Documentación</td><td>Manuales, planos, certificados y fotos vinculados a fichas, compartidos o guardados como documentos varios.</td></tr>
+        <tr><td>Control del agua</td><td>Puntos, planes, lecturas, analíticas, equipos, incidencias, rectificaciones y exportación, con referencias parciales del RD 3/2023.</td></tr>
+        <tr><td>Calendario</td><td>Partes y revisiones programadas en una vista mensual, con agenda diaria.</td></tr>
+        <tr><td>Informes</td><td>Informe mensual imprimible por máquina y coste; exportación CSV para Excel.</td></tr>
+        <tr><td>Base de datos</td><td>Archivo TXT legible, exportable, importable y conectable directamente a disco.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Privacidad.</strong> GEMAO no envía datos a Internet. Todo se guarda en el almacenamiento de tu navegador y, si lo autorizas, en los archivos TXT y carpetas de tu PC.</div>
+    <h4>Requisitos</h4>
+    <ul>
+      <li>Navegador moderno: <strong>Chrome, Edge, Firefox u Opera</strong>.</li>
+      <li>JavaScript activado.</li>
+      <li>Para conectar carpetas y archivos reales: Chrome o Edge de escritorio.</li>
+      <li>No requiere instalación, servidor ni conexión permanente a Internet.</li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h3><span class="num">02</span>Puesta en marcha</h3>
+    <p class="kicker">Si ya usas GEMAO, conserva tus datos y revisa las conexiones al arrancar. Si empiezas de cero, sigue los pasos de configuración.</p>
+    <h4>Conexiones al arrancar</h4>
+    <p>GEMAO comprueba el TXT de mantenimiento y la carpeta de documentos al abrirse. Si ambos siguen autorizados, se reconecta sin mostrar un aviso. Si falta alguno, aparece <strong>Conexiones de GEMAO</strong> en la parte superior:</p>
+    <ul>
+      <li><strong>Conectar TXT:</strong> selecciona tu archivo habitual, por ejemplo <code>GEMAO_mantenimiento_2026-11-20.txt</code>. Conectar un archivo no es lo mismo que descargar o importar una copia.</li>
+      <li><strong>Conectar carpeta:</strong> elige la carpeta que contiene <code>GEMAO_documentos</code>. Si todavía no existe, elige dónde debe crearse.</li>
+      <li><strong>Autorizar TXT recordado</strong> o <strong>Autorizar carpeta recordada:</strong> concede el permiso sin buscar de nuevo el archivo o la carpeta. El navegador puede exigir un clic para autorizar el acceso.</li>
+      <li><strong>Ahora no:</strong> oculta el aviso durante la sesión. Puedes seguir trabajando en el navegador y conectar más tarde desde <strong>Base de datos</strong> o <strong>Documentación</strong>.</li>
+    </ul>
+    <p>Las conexiones se recuerdan en el mismo navegador y en la misma dirección de GEMAO. Si el TXT cambió fuera de la aplicación, usa <strong>Revisar TXT recordado</strong>: GEMAO no lo sobrescribe al arrancar. Haz una copia de seguridad si vas a combinar o reemplazar datos.</p>
+    <h4>Paso 1 · Perfil, planta y tarifa</h4>
+    <p>Pulsa el engranaje junto a tu nombre, en la parte inferior del menú lateral.</p>
+    <ul>
+      <li><strong>Nombre del operario:</strong> aparece en los partes, las firmas y los informes.</li>
+      <li><strong>Puesto y empresa:</strong> datos de cabecera.</li>
+      <li><strong>Nombre de la planta:</strong> barra lateral, impresiones y QR.</li>
+      <li><strong>Tarifa de mano de obra (€/h):</strong> base del coste real de cada parte.</li>
+      <li><strong>Enlace base para los QR:</strong> dirección donde publicarás GEMAO. Opcional.</li>
+    </ul>
+    <div class="callout warn"><strong>Importante.</strong> Sin tarifa, los partes calcularán 0 € de mano de obra. Los partes antiguos conservan su coste hasta que pulses «Recalcular» en su detalle.</div>
+    <h4>Paso 2 · Añade tu maquinaria</h4>
+    <p>En <strong>Maquinaria → Añadir máquina</strong>: código, nombre, tipo, marca, modelo, serie, ubicación, estado y criticidad. Después define horómetro actual, intervalo por horas, intervalo por días y próxima revisión.</p>
+    <h4>Paso 3 · Prepara el almacén</h4>
+    <p>En <strong>Inventario</strong>, crea primero los proveedores y luego los repuestos con stock actual, mínimo, precio, ubicación, proveedor y <strong>unidad base</strong>. GEMAO avisará al llegar al mínimo. Un repuesto puede asociarse a varias máquinas sin duplicar existencias.</p>
+    <h4>Paso 4 · Registra el primer parte</h4>
+    <p>Pulsa <strong>Nuevo parte</strong>: máquina, fecha, tipo, descripción, horas, repuestos, materiales, checklist LOTO y estado. Guarda y firma.</p>
+    <h4>Paso 5 · Decide cómo guardar</h4>
+    <ul>
+      <li><strong>Guardado local automático:</strong> siempre activo en este navegador.</li>
+      <li><strong>Descargar TXT:</strong> copia de seguridad portátil.</li>
+      <li><strong>Conectar .txt:</strong> vincula un archivo real y escribe en él cada cambio.</li>
+      <li><strong>Importar .txt:</strong> recupera o combina una copia anterior.</li>
+    </ul>
+    <div class="callout"><strong>Recomendación.</strong> Conecta el TXT en una carpeta sincronizada y descarga una copia manual periódicamente.</div>
+  </section>
+
+  <section id="s3">
+    <h3><span class="num">03</span>Maquinaria y planes de mantenimiento</h3>
+    <p class="kicker">Cada equipo o componente es una ficha técnica con su historial, estado y plan preventivo.</p>
+    <table>
+      <tbody>
+        <tr><td>Código</td><td>Identificador único y obligatorio. Ejemplo <code>MQ-001</code>.</td></tr>
+        <tr><td>Nombre y tipo</td><td>Descripción legible y familia del equipo.</td></tr>
+        <tr><td>Fabricante</td><td>Se elige del catálogo de proveedores; no se duplica la empresa (capítulo 19).</td></tr>
+        <tr><td>Marca, modelo, serie</td><td>Datos técnicos y trazabilidad. Marca y modelo son independientes del fabricante.</td></tr>
+        <tr><td>Ubicación</td><td>Nave, línea, zona o planta.</td></tr>
+        <tr><td>Horómetro</td><td>Horas acumuladas de funcionamiento.</td></tr>
+        <tr><td>Criticidad</td><td>Alta, media o baja. Ayuda a priorizar.</td></tr>
+        <tr><td>Estado</td><td>Operativa, En revisión, Parada o Averiada.</td></tr>
+        <tr><td>Próxima revisión</td><td>Fecha que aparece en el calendario.</td></tr>
+        <tr><td>Equipo principal</td><td>Opcional. Convierte la ficha en componente de otro equipo. Solo se permite un nivel.</td></tr>
+      </tbody>
+    </table>
+    <h4>Equipos principales y componentes</h4>
+    <p>Un equipo principal puede agrupar componentes: por ejemplo, una línea de envasado con su cadena de transporte, motor y sistema de corte. Cada componente sigue siendo una ficha completa, con su QR, documentos, recambios, partes y planes periódicos.</p>
+    <ul>
+      <li>Asigna el componente desde <strong>Pertenece a / equipo principal</strong> al editar la ficha, o pulsa <strong>Añadir componente</strong> en la tarjeta del equipo principal.</li>
+      <li>La jerarquía es de un solo nivel: un componente no puede contener otros componentes, y un equipo con componentes no puede depender de otro.</li>
+      <li>La tarjeta del equipo principal suma las intervenciones y recambios de sus componentes. Los partes conservan siempre el componente concreto.</li>
+      <li>Los filtros de Partes, Inventario, Documentación y Mantenimiento programado incluyen los componentes al elegir su equipo principal.</li>
+      <li>Un recambio del equipo principal también se ofrece en los partes de sus componentes. El stock sigue siendo único y compartido.</li>
+      <li>No se puede eliminar un equipo con componentes: primero reasígnalos o elimínalos.</li>
+    </ul>
+    <div class="callout info"><strong>Compatibilidad.</strong> El vínculo se guarda en la columna <code>parentId</code> de <code>[MAQUINAS]</code>. Un TXT antiguo sin esa columna se importa sin cambios y todos sus equipos quedan en el primer nivel.</div>
+    <h4>Plan por horas</h4>
+    <ol>
+      <li>Define el intervalo entre revisiones: por ejemplo, 250 h.</li>
+      <li>Indica el horómetro de la última revisión (la base desde la que se cuenta).</li>
+      <li>GEMAO calcula las horas consumidas y muestra una barra de progreso.</li>
+      <li>Al superar el intervalo aparece un aviso en el panel, en Maquinaria y al iniciar la aplicación.</li>
+      <li>Al cerrar un parte <strong>Preventivo</strong> con lectura de horómetro, la base se actualiza y el plan se reinicia.</li>
+    </ol>
+    <div class="callout warn"><strong>Los avisos son internos.</strong> GEMAO no envía correos ni notificaciones externas: avisa dentro de la aplicación y con un mensaje al abrirla.</div>
+    <h4>Plan por días</h4>
+    <p>Si indicas un intervalo en días, al cerrar un preventivo se programa automáticamente la siguiente fecha a partir de la fecha del parte.</p>
+    <div class="callout info"><strong>No confundas ambos planes.</strong> El plan por horas o días de la ficha es una revisión simple del equipo. Los <strong>planes periódicos</strong> permiten varias tareas por máquina, agenda, realizaciones e informe por equipo y se explican en el capítulo 16. Desde ellos también se preparan partes (capítulo 25).</div>
+    <h4>Código QR</h4>
+    <p>Desde la tarjeta de cada máquina puedes generar un QR con el enlace directo, copiar el enlace o imprimirlo para pegarlo en el equipo. Para que funcione desde otros teléfonos, configura el enlace base en el perfil.</p>
+  </section>
+
+  <section id="s4">
+    <h3><span class="num">04</span>Partes de trabajo</h3>
+    <p class="kicker">El documento central de GEMAO: trabajo, repuestos, horas, coste y firmas.</p>
+    <h4>Crear un parte</h4>
+    <p>Desde <strong>Nuevo parte</strong>. El código se genera con el formato <code>OT-AÑO-NÚMERO</code>. El alta general no preselecciona ninguna máquina: solo se rellena si abres el parte desde la ficha de un equipo.</p>
+    <ul>
+      <li><strong>Trabajo realizado:</strong> obligatorio, concreto.</li>
+      <li><strong>Máquina:</strong> obligatoria.</li>
+      <li><strong>Fecha y tipo:</strong> Preventivo, Correctivo, Inspección, Mejora o Puesta en marcha.</li>
+      <li><strong>Prioridad:</strong> Alta, Media o Baja.</li>
+      <li><strong>Horas:</strong> admite decimales (0,25 = 15 minutos).</li>
+      <li><strong>Repuestos:</strong> se descuentan del inventario al guardar, en la unidad base de cada artículo. Las cantidades admiten hasta 6 decimales salvo <strong>ud.</strong>, que exige enteros.</li>
+      <li><strong>Materiales libres:</strong> consumibles no registrados en inventario.</li>
+      <li><strong>Checklist LOTO:</strong> pasos de seguridad aplicados.</li>
+      <li><strong>Estado:</strong> Pendiente, En curso, En espera, Finalizado o Cerrado.</li>
+    </ul>
+    <h4>Seleccionar los repuestos utilizados</h4>
+    <p>Elige primero la máquina del parte. En <strong>Repuestos utilizados</strong>, GEMAO muestra por defecto los del equipo, incluidos los recambios importados cuyo código de equipo figura en «Equipos de origen». Al cambiar la máquina, el filtro se actualiza.</p>
+    <ul>
+      <li>Escribe al menos <strong>3 caracteres</strong> del nombre, código o ubicación para acotar la lista.</li>
+      <li>Si el recambio no está vinculado o es de uso general, selecciona <strong>Todo el inventario (buscar)</strong> y escribe al menos 3 caracteres.</li>
+      <li>Las cantidades ya indicadas se mantienen aunque cambies de filtro o de máquina. Revisa los <strong>seleccionados fuera del filtro</strong> antes de guardar, especialmente si cambiaste de equipo.</li>
+    </ul>
+    <h4>Coste real</h4>
+    <p><strong>Coste = (horas × tarifa de mano de obra) + importe de los repuestos utilizados.</strong> El formulario muestra una estimación en vivo. En el detalle puedes pulsar <strong>Recalcular</strong> para aplicar la tarifa y los precios actuales.</p>
+    <div class="callout warn"><strong>Editar un parte devuelve y descuenta stock.</strong> GEMAO revierte los repuestos anteriores antes de aplicar los nuevos.</div>
+    <h4>Firmas</h4>
+    <ul>
+      <li><strong>Firma del operario</strong> y <strong>conformidad del responsable de planta</strong>, independientes.</li>
+      <li>Se dibujan con dedo, lápiz o ratón y se guardan como <strong>trazos vectoriales</strong> en el TXT.</li>
+      <li>Ambas aparecen en la impresión del parte.</li>
+    </ul>
+    <h4>Checklist de seguridad (LOTO)</h4>
+    <p>Ocho pasos: bloqueo y etiquetado, energías aisladas, despresurización, temperaturas seguras, EPIs, permiso de trabajo, zona balizada y gestión de residuos.</p>
+    <div class="callout info"><strong>Aviso.</strong> El checklist es una ayuda de registro y no sustituye los procedimientos de seguridad, permisos ni evaluaciones de riesgo de tu empresa.</div>
+    <h4>Lista y tablero</h4>
+    <p>La vista de Partes alterna entre <strong>Lista</strong> y <strong>Tablero</strong>. En el tablero puedes arrastrar tarjetas para cambiar el estado; en la lista hay filtros por estado, máquina, tipo y firma, ordenación y búsqueda.</p>
+    <h4>Filtrar por año</h4>
+    <p>El selector <strong>«Año del parte»</strong> utiliza la fecha de la intervención y puede combinarse con operario, máquina, estado, tipo de trabajo, texto y condición de firma. Funciona igual en <strong>Lista</strong> y <strong>Tablero</strong>. La opción <strong>«Todos los años»</strong> consulta el histórico completo y <strong>«Limpiar filtros»</strong> retira todas las restricciones.</p>
+    <h4>Partes preparados desde un plan</h4>
+    <p>Un parte puede crearse desde una fecha de <strong>Mantenimiento programado</strong>. Conserva la máquina, las tareas y los materiales previstos, pero el trabajo y los consumos reales se revisan antes de guardar. Consulta el capítulo 25 para el flujo completo y las protecciones del vínculo.</p>
+  </section>
+
+  <section id="s5">
+    <h3><span class="num">05</span>Inventario y proveedores</h3>
+    <p class="kicker">Stock mínimo, trazabilidad de movimientos y pedidos agrupados por proveedor.</p>
+    <h4>Proveedores</h4>
+    <p>En <strong>Inventario → Proveedores</strong>: nombre, contacto, teléfono, email, plazo de entrega en días, condiciones y notas. Después asocia cada repuesto a su proveedor.</p>
+    <h4>Repuestos</h4>
+    <table>
+      <tbody>
+        <tr><td>Nombre y código</td><td>El código no puede repetirse.</td></tr>
+        <tr><td>Proveedor</td><td>Ficha asociada para pedidos y contacto.</td></tr>
+        <tr><td>Stock y mínimo</td><td>Unidades disponibles y umbral de aviso, en la unidad base del artículo.</td></tr>
+        <tr><td>Unidad base</td><td><code>ud.</code>, <code>l</code>, <code>ml</code>, <code>kg</code>, <code>g</code> o <code>m</code>. Stock, mínimo, consumos y compras se expresan en ella.</td></tr>
+        <tr><td>Ubicación</td><td>Estantería, cajón o zona del almacén.</td></tr>
+        <tr><td>Precio unitario</td><td>Valora el inventario y el coste de los partes.</td></tr>
+        <tr><td>Máquinas asociadas</td><td>Opcional. Un mismo repuesto puede utilizarse en varias máquinas sin duplicar la referencia ni el stock.</td></tr>
+      </tbody>
+    </table>
+    <h4>Unidades y cantidades</h4>
+    <p>Cada artículo usa una <strong>unidad base</strong>: <code>ud.</code>, <code>l</code>, <code>ml</code>, <code>kg</code>, <code>g</code> o <code>m</code>. Stock, mínimo, consumos y recepciones se expresan en esa unidad. Se admiten coma o punto decimal y hasta <strong>6 decimales</strong>; <strong>ud. solo admite enteros</strong>. Las referencias antiguas sin unidad siguen en <code>ud.</code> y conservan sus cantidades.</p>
+    <div class="callout warn"><strong>No hay conversión de envases.</strong> Una garrafa de 20 litros se registra como <code>20 l</code> con el precio por litro. Una referencia con existencias, movimientos, consumos o compras no puede cambiar de unidad: crea un artículo nuevo y concilia las existencias de forma consciente.</div>
+    <h4>Movimientos</h4>
+    <p>GEMAO registra consumos al guardar partes, devoluciones al editarlos o eliminarlos, entradas y salidas por ajuste y bajas de repuestos, con fecha, cantidad, stock resultante, parte y operario.</p>
+    <h4>Avisos y pedido</h4>
+    <p>Cuando un repuesto queda en o por debajo del mínimo aparece un aviso y un punto de alerta en el menú. Pulsa <strong>Copiar pedido de reposición</strong> para obtener un texto agrupado por proveedor con cantidades sugeridas.</p>
+    <p>Los recambios con <strong>stock 0</strong> muestran además un botón de correo en su fila: abre tu aplicación de correo con el destinatario de la ficha del proveedor y la tabla de todos sus recambios agotados. El aviso de Inventario incluye <strong>Pedir agotados por correo</strong>, que permite revisar y ajustar cantidades antes de pulsar <strong>Abrir correo</strong>. La tabla también se copia al portapapeles por si un pedido largo se recorta. Si el proveedor no tiene email, GEMAO avisa y permite completar su ficha.</p>
+    <div class="callout tip"><strong>Consejo.</strong> Revisa el inventario tras cada preventivo grande. Si un consumo no es correcto, edita el parte: el stock se ajusta solo.</div>
+  </section>
+
+  <section id="s6">
+    <h3><span class="num">06</span>Documentación y conexión de carpetas</h3>
+    <p class="kicker">Vincula manuales, planos, catálogos, certificados o fichas técnicas a una máquina, un proveedor o un recambio, o guárdalos sin vincular. Un mismo archivo puede pertenecer a varias fichas.</p>
+    <h4>Subir y asignar archivos</h4>
+    <ol>
+      <li>En <strong>Documentación</strong>, pulsa <strong>Subir archivos</strong> o arrastra los archivos a la zona de carga.</li>
+      <li>En <strong>Asignar a</strong>, elige <strong>Máquina</strong>, <strong>Proveedor</strong>, <strong>Recambio</strong>, <strong>Documentos varios</strong> o <strong>Varias fichas</strong> y selecciona las fichas correspondientes. Con una opción vinculada no se guarda sin una ficha válida, aunque el listado estuviera filtrado; <strong>Documentos varios</strong> no requiere ficha.</li>
+      <li>Elige una categoría, añade una nota si te conviene y pulsa <strong>Guardar documentación</strong>. Una carga con varios archivos comparte la misma ficha y categoría.</li>
+    </ol>
+    <p>Categorías: <strong>Manual, Plano, Catálogo, Ficha técnica, Certificado, Foto, Informe y Otro</strong>. Límite: <strong>25 MB por archivo</strong>.</p>
+    <h4>Documentos varios, sin vincular</h4>
+    <p>En <strong>Asignar a</strong>, elige <strong>Documentos varios · sin vincular</strong> para guardar archivos que no pertenecen a ninguna ficha. No necesitas crear una máquina o un proveedor ficticio. Después puedes localizarlos con el grupo <strong>Documentos varios</strong>, la búsqueda por nombre o notas y el filtro de categoría.</p>
+    <h4>Compartir un documento entre varias fichas</h4>
+    <ul>
+      <li>Al subir un archivo, elige <strong>Varias fichas · documento compartido</strong> y marca todas las máquinas, proveedores y recambios a los que pertenece.</li>
+      <li>En un documento existente, abre <strong>Editar ficha</strong> y modifica sus vínculos. Quitar una marca solo desvincula esa ficha; el archivo no se duplica ni se mueve.</li>
+      <li>Usa el grupo <strong>Compartidos</strong> o entra desde cualquiera de sus fichas. Eliminar el documento afecta a todas sus asociaciones.</li>
+      <li>Los nuevos archivos con varios vínculos usan <code>GEMAO_documentos/COMPARTIDOS/</code> si hay carpeta conectada. Los archivos existentes conservan su ruta al editar los vínculos.</li>
+    </ul>
+    <h4>Miniaturas</h4>
+    <p>Las imágenes muestran una vista en miniatura. Los archivos de texto plano, como TXT, muestran sus primeras líneas. PDF y Word conservan su icono y las opciones de abrir o descargar, sin generar miniaturas de sus páginas.</p>
+    <h4>Consultar documentos desde cada ficha</h4>
+    <ul>
+      <li><strong>Maquinaria:</strong> <strong>Documentos (n)</strong> en cada ficha abre la lista filtrada por esa máquina.</li>
+      <li><strong>Proveedores:</strong> <strong>Documentos (n)</strong> muestra los del proveedor; <strong>Añadir documentos</strong> en su ficha abre el formulario para ese proveedor.</li>
+      <li><strong>Inventario:</strong> <strong>Documentos (n)</strong> muestra los del recambio; abre su ficha y pulsa <strong>Añadir documentos</strong> para adjuntar archivos directamente.</li>
+    </ul>
+    <p>En <strong>Documentación</strong>, puedes filtrar por grupo (todos, documentos varios, vinculados o compartidos), por ficha o categoría, buscar y usar <strong>Imprimir índice</strong> para imprimir el resultado. Las tarjetas permiten abrir, descargar o editar los datos del documento. Las imágenes se muestran en GEMAO; los PDF y los textos pueden abrirse en otra pestaña. Para Word o Excel, descarga el archivo y ábrelo con su aplicación.</p>
+    <h4>Guardar copias en el PC</h4>
+    <p>En <strong>Documentación → Conectar carpeta</strong>, elige la <strong>carpeta superior</strong> y autoriza la lectura y escritura. Al guardar, GEMAO crea o recrea las carpetas que falten dentro de esa ubicación. Los documentos comparten estructura con los vinculados y los varios:</p>
+    <pre>Carpeta conectada/
+    └── GEMAO_documentos/
+        ├── EQ0001/                    ← código de máquina
+        ├── PROVEEDORES/ID_PROVEEDOR/   ← identificador interno
+        ├── RECAMBIOS/ID_RECAMBIO/      ← identificador interno
+        ├── COMPARTIDOS/                ← documento con varios vínculos
+        └── Documentos/                 ← documentos varios, sin vincular</pre>
+    <p>Si se borró <code>GEMAO_documentos</code> entera, GEMAO puede recrearla al guardar siempre que conserve acceso a la carpeta superior. Recrear una carpeta <strong>no recupera los archivos borrados</strong>. Si deniegas el permiso o falla la copia en el PC, GEMAO muestra cuántos archivos se guardaron en el navegador y cuántos se copiaron al PC.</p>
+    <p>Si al volver a abrir el programa se pide acceso, pulsa <strong>Autorizar carpeta recordada</strong>. Si moviste la carpeta, usa <strong>Elegir otra carpeta</strong> o <strong>Cambiar carpeta</strong>. Para estas conexiones usa Chrome o Edge de escritorio.</p>
+    <p><strong>El TXT guarda el índice, los vínculos y las rutas, no los archivos.</strong> Haz copia también de <code>GEMAO_documentos</code>. Si cambias de PC, conserva la estructura de carpetas y vuelve a conectarla.</p>
+  </section>
+
+  <section id="s7">
+    <h3><span class="num">07</span>Base de datos TXT</h3>
+    <p>Al arrancar, GEMAO intenta recuperar el TXT y la carpeta recordados. Si falta alguno o su permiso no sigue activo, aparece <strong>Conexiones de GEMAO</strong>. Usa los botones del aviso para conectarlo, o pulsa <strong>Ahora no</strong> para seguir en modo local durante esta sesión.</p>
+    <p>La opción <strong>Conectar .txt</strong> recuerda el archivo en este navegador. Si el permiso caduca, pulsa <strong>Autorizar TXT recordado</strong>. Si el archivo ha cambiado fuera de GEMAO, pulsa <strong>Revisar TXT recordado</strong>: el programa no lo sobrescribe al abrirse. Descargar o importar una copia no es lo mismo que conectar un archivo.</p>
+    <p class="kicker">Toda la información en un archivo de texto legible, portátil y sin dependencias.</p>
+    <p>El archivo se llama <code>GEMAO_mantenimiento.txt</code>, usa UTF-8 y el separador <code>|</code>. Se organiza en secciones con fila de cabeceras.</p>
+    <table>
+      <tbody>
+        <tr><td>[PERFIL]</td><td>operario | puesto | empresa | planta | urlBase | email | telefono | tarifaHora</td></tr>
+        <tr><td>[PROVEEDORES]</td><td>id | nombre | contacto | telefono | email | plazoDias | condiciones | notas | codigo | nif | direccion | refExterna | web</td></tr>
+        <tr><td>[OPERARIOS]</td><td>id | nombre | tipo | empresa | rol | email | telefono | color | activo | notas | empresaId</td></tr>
+        <tr><td>[MAQUINAS]</td><td>id | codigo | nombre | tipo | marca | modelo | serie | ubicacion | estado | criticidad | horometro | horometroRevision | intervaloHoras | intervaloDias | proximaRevision | notas | refExterna | fechaPuestaMarcha | fabricanteId</td></tr>
+        <tr><td>[REPUESTOS]</td><td>id | codigo | nombre | proveedorId | stock | minimo | ubicacion | maquinaId | precio | notas | refExterna | maquinaIds | unit</td></tr>
+        <tr><td>[DOCUMENTOS]</td><td>id | maquinaId | parteId | nombre | tipo | categoria | tamano | fecha | ruta | notas | proveedorId | repuestoId | maquinaIds | proveedorIds | repuestoIds</td></tr>
+        <tr><td>[MOVIMIENTOS]</td><td>id | fecha | spareId | tipo | cantidad | stock | parteId | operario | nota | unit</td></tr>
+        <tr><td>[PARTES]</td><td>id | codigo | fecha | maquinaId | operarioId | tipo | estado | prioridad | horas | coste | moCoste | materialesCoste | horometro | repuestos | checklist | descripcion | materiales | observaciones | firma | firmante | firmadoEn | firmaResp | firmanteResp | firmadoRespEn | actualizado | scheduledOrigin | taskResults</td></tr>
+        <tr><td>[MANT_PLANES] · [MANT_REGISTROS] · [MANT_HISTORIAL]</td><td>Planes periódicos, realizaciones e histórico de cambios. Los datos detallados se guardan en JSON escapado.</td></tr>
+        <tr><td>[AGUA_*]</td><td>Configuración, puntos, equipos, registros, incidencias y eventos del control del agua.</td></tr>
+        <tr><td>[FRIO_*]</td><td>Equipos, lecturas, gráficas e historial de cámaras y neveras. No contiene las imágenes.</td></tr>
+        <tr><td>[COMPRAS_*]</td><td>Entradas de compras, líneas e historial de anulaciones. Los movimientos se conservan en <code>[MOVIMIENTOS]</code>.</td></tr>
+        <tr><td>[IMPORT_CATALOGOS]</td><td>Registro de importaciones externas y ajustes de stock aplicados.</td></tr>
+      </tbody>
+    </table>
+    <h4>Descargar, importar y conectar</h4>
+    <ul>
+      <li><strong>Descargar copia:</strong> genera <code>GEMAO_mantenimiento_FECHA.txt</code>.</li>
+      <li><strong>Importar:</strong> reemplaza todos los datos o combina por identificador.</li>
+      <li><strong>Conectar .txt:</strong> vincula un archivo real y escribe en él cada cambio.</li>
+      <li><strong>Copia automática:</strong> con la carpeta de documentos conectada, cada guardado actualiza <code>GEMAO_documentos/Backup/GEMAO_mantenimiento_FECHA.txt</code> (una copia por día). También puedes pulsar <strong>Guardar copia ahora</strong>.</li>
+      <li><strong>Guardar ahora:</strong> fuerza la escritura inmediata.</li>
+      <li><strong>Copiar contenido:</strong> lleva el TXT al portapapeles.</li>
+    </ul>
+    <div class="callout warn"><strong>Borrar los datos del navegador elimina la copia local.</strong> Descarga el TXT con regularidad o mantén un archivo conectado en una carpeta segura.</div>
+    <div class="callout info"><strong>No edites el TXT con un procesador enriquecido.</strong> Usa Bloc de notas, Notepad++ o VS Code. Mantén el separador y la fila de cabeceras.</div>
+  </section>
+
+  <section id="s8">
+    <h3><span class="num">08</span>Calendario e informes</h3>
+    <p class="kicker">Planifica el mantenimiento y justifica el coste con informes listos para imprimir.</p>
+    <h4>Calendario</h4>
+    <p>En esta versión, <strong>Plan periódico</strong> abre la programación por equipo (capítulo 16). El calendario integra sus repeticiones, los registros realizados, los partes y las revisiones simples antiguas. El informe de <strong>Mantenimiento programado</strong> es distinto del informe general de partes.</p>
+    <ul>
+      <li>Muestra partes y revisiones programadas de cada día.</li>
+      <li>Navega entre meses y vuelve al actual con <strong>Hoy</strong>.</li>
+      <li>Pulsa un día para ver su agenda, crear un parte con esa fecha o programar una revisión.</li>
+      <li>El panel lateral distingue previsiones, pendientes, realizadas previstas, ejecuciones reales, partes y horas. Las dos perspectivas de realización no se suman.</li>
+    </ul>
+    <h4>Informe mensual</h4>
+    <p>Selecciona mes y máquina. Incluye partes, horas, coste real, firmas, coste por máquina, repuestos con proveedor y detalle de partes. Pulsa <strong>Imprimir / PDF</strong> y elige «Guardar como PDF».</p>
+    <div class="callout info"><strong>Impresión.</strong> Activa «Gráficos de fondo» en el diálogo del navegador para conservar colores y sombras. El diseño está optimizado para DIN A4.</div>
+    <h4>Exportación CSV</h4>
+    <p>Los botones <strong>CSV</strong> de Partes e Inventario generan archivos para Excel, con acentos y decimales en formato español.</p>
+  </section>
+
+  <section id="s9">
+    <h3><span class="num">09</span>Atajos y rutina diaria</h3>
+    <p class="kicker">Pequeños gestos que ahorran tiempo cada día.</p>
+    <h4>Atajos de teclado</h4>
+    <ul>
+      <li><span class="kbd">/</span> Enfocar la búsqueda.</li>
+      <li><span class="kbd">N</span> Crear un parte nuevo.</li>
+      <li><span class="kbd">H</span> o <span class="kbd">F1</span> Abrir esta ayuda.</li>
+      <li><span class="kbd">Esc</span> Cerrar ventana, panel o menú.</li>
+      <li><span class="kbd">Intro</span> Abrir el día seleccionado del calendario.</li>
+    </ul>
+    <h4>Accesibilidad y teclado</h4>
+    <ul>
+      <li>El primer <span class="kbd">Tab</span> muestra <strong>Saltar al contenido</strong>. El foco se marca con un contorno visible y se desplaza para no quedar oculto.</li>
+      <li>Dentro de una ventana, <span class="kbd">Tab</span> y <span class="kbd">Mayús + Tab</span> recorren solo esa ventana. <span class="kbd">Esc</span> la cierra y devuelve el foco al control de origen.</li>
+      <li>En los buscadores de fichas, las flechas <span class="kbd">↑</span> <span class="kbd">↓</span> e <span class="kbd">Intro</span> seleccionan. El primer <span class="kbd">Esc</span> cierra la lista y el segundo la ventana.</li>
+      <li>Los atajos globales (<span class="kbd">/</span>, <span class="kbd">N</span>, <span class="kbd">H</span>) no se ejecutan mientras hay una ventana abierta.</li>
+      <li>Las tablas desbordadas y las vistas de texto pueden enfocarse y desplazarse con las flechas. Se respeta la preferencia de movimiento reducido.</li>
+    </ul>
+    <h4>Rutina diaria</h4>
+    <ol>
+      <li><strong>Al entrar:</strong> revisa avisos de planes por horas y repuestos bajo mínimo.</li>
+      <li><strong>Antes del trabajo:</strong> consulta ficha y documentación de la máquina.</li>
+      <li><strong>Durante:</strong> completa el checklist LOTO antes de intervenir.</li>
+      <li><strong>Al terminar:</strong> registra el parte con horas, repuestos y horómetro; firma.</li>
+      <li><strong>Al cerrar el turno:</strong> revisa el calendario y guarda o descarga el TXT.</li>
+    </ol>
+    <h4>Revisión semanal</h4>
+    <ul>
+      <li>Partes sin firma y carga de trabajo.</li>
+      <li>Inventario y pedido por proveedor.</li>
+      <li>Máquinas en revisión o averiadas.</li>
+      <li>Copia del TXT y del CSV de inventario.</li>
+    </ul>
+    <h4>Revisión mensual</h4>
+    <ul>
+      <li>Genera y archiva el informe mensual en PDF.</li>
+      <li>Comprueba costes por máquina y repuestos más consumidos.</li>
+      <li>Actualiza horómetros y programaciones del mes siguiente.</li>
+      <li>Copia la carpeta <code>GEMAO_documentos</code> junto al TXT.</li>
+    </ul>
+  </section>
+
+  <section id="s10">
+    <h3><span class="num">10</span>Solución de problemas</h3>
+    <p class="kicker">Las incidencias más habituales y cómo resolverlas.</p>
+    <h4>Los botones no responden o la pantalla aparece incompleta</h4>
+    <ul>
+      <li>Recarga con <strong>Ctrl + F5</strong> o <strong>Cmd + Shift + R</strong>.</li>
+      <li>Comprueba que JavaScript está activado.</li>
+      <li>Confirma que el archivo se llama <code>index.html</code> y está abierto en el navegador.</li>
+      <li>Si aparece un aviso rojo, copia el texto exacto para localizar el error.</li>
+    </ul>
+    <h4>Guardé un documento y no lo veo en la carpeta del PC</h4>
+    <ul><li>Comprueba el aviso de guardado: «en el navegador» y «copiados al PC» son recuentos distintos.</li>
+    <li>En <strong>Documentación</strong>, autoriza la carpeta recordada o vuelve a conectar la carpeta superior. Consulta la ruta registrada en el índice para distinguir entre máquina, proveedor y recambio.</li>
+    <li>Si el archivo solo quedó en el navegador, puedes descargarlo desde la tarjeta del documento. Autorizar la carpeta más tarde no copia automáticamente los archivos ya guardados.</li></ul>
+    <h4>No aparece «Conectar carpeta» o falla</h4>
+    <ul>
+      <li>Requiere Chrome o Edge de escritorio.</li>
+      <li>Abierto como <code>file://</code> puede no estar disponible: publica GEMAO en una intranet o servidor local.</li>
+      <li>Autoriza lectura y escritura cuando se solicite.</li>
+      <li>Alternativa: descargar e importar el TXT.</li>
+    </ul>
+    <h4>El QR no se genera</h4>
+    <ul>
+      <li>El generador se descarga al abrir un QR y necesita conexión.</li>
+      <li>Sin conexión aparece el enlace para copiarlo.</li>
+      <li>Revisa el enlace base del perfil.</li>
+    </ul>
+    <h4>Los repuestos no descuentan stock</h4>
+    <ul>
+      <li>En «Repuestos utilizados» se muestran por defecto solo los del equipo seleccionado. Busca por nombre, código o ubicación con al menos tres caracteres. Para un repuesto no vinculado, elige «Todo el inventario (buscar)». Las cantidades seleccionadas se conservan al cambiar el filtro.</li>
+      <li>El parte debe guardarse para aplicar el descuento.</li>
+      <li>Al editar, GEMAO devuelve lo anterior y aplica lo nuevo.</li>
+    </ul>
+    <h4>El coste del parte aparece a 0 €</h4>
+    <ul>
+      <li>Configura la tarifa de mano de obra en el perfil.</li>
+      <li>Indica horas o repuestos con precio.</li>
+      <li>Pulsa «Recalcular» en el detalle del parte.</li>
+    </ul>
+    <h4>No puedo eliminar una máquina</h4>
+    <ul>
+      <li>Tiene partes asociados. Elimínalos o reasígnalos primero para no perder trazabilidad.</li>
+    </ul>
+    <h4>Una cantidad no se guarda</h4>
+    <ul>
+      <li>Comprueba la <strong>unidad base</strong> del artículo: <code>ud.</code> solo admite enteros; litros, kilos, metros y sus fracciones admiten hasta 6 decimales.</li>
+      <li>Usa coma o punto decimal, sin separadores de miles.</li>
+      <li>Una referencia con movimientos no puede cambiar de unidad. Crea un artículo nuevo si necesitas otra unidad.</li>
+    </ul>
+    <h4>El parte de un plan no aparece o no puedo completarlo</h4>
+    <ul>
+      <li>Solo hay un parte de origen por plan y fecha: vuelve a pulsar <strong>Crear parte</strong> para abrir el existente.</li>
+      <li>Al finalizar, la realización del plan se guarda en una segunda pantalla. Si la cancelaste, retómala con <strong>Revisar realización del plan</strong>.</li>
+      <li>No puede quedar ninguna comprobación por tarea en estado <strong>Pendiente</strong>. Una tarea no realizada exige motivo.</li>
+    </ul>
+    <h4>He perdido los datos del navegador</h4>
+    <ul>
+      <li>Importa el último TXT descargado o restaura una <strong>copia portátil con adjuntos</strong> desde Base de datos.</li>
+      <li>Recupera los archivos desde la carpeta <code>GEMAO_documentos</code>.</li>
+      <li>El TXT contiene el índice; los archivos no viajan dentro de él. La copia portátil sí incluye los adjuntos accesibles, hasta su límite.</li>
+    </ul>
+    <div class="callout warn"><strong>Nunca vacíes la base de datos sin una copia.</strong> «Vaciar todo» elimina partes, máquinas, repuestos, documentos y perfil sin posibilidad de deshacer.</div>
+  </section>
+
+  <section id="s11">
+    <h3><span class="num">11</span>Preguntas frecuentes y glosario</h3>
+    <p class="kicker">Conceptos clave y dudas habituales.</p>
+    <h4>¿Necesita Internet?</h4>
+    <p>No para funcionar ni guardar. Solo para el generador gráfico de QR y las tipografías en línea.</p>
+    <h4>¿Puedo usarlo con varios operarios?</h4>
+    <p>GEMAO está diseñado para un único operario y un archivo. Para uso compartido necesitarías un servidor o una carpeta sincronizada y gestionar conflictos manualmente.</p>
+    <h4>¿Dónde se guardan los archivos?</h4>
+    <p>Las fichas y el índice en el TXT. Los archivos en el almacenamiento del navegador (IndexedDB) y, con carpeta conectada, en el PC.</p>
+    <h4>¿Qué significa el código de un parte?</h4>
+    <p>Formato <code>OT-AÑO-SECUENCIA</code>, calculado automáticamente para evitar duplicados.</p>
+    <h4>¿Puedo imprimir un rango de partes?</h4>
+    <p>Imprime parte a parte o genera el informe mensual. Para listados masivos, exporta el CSV y trabaja en Excel.</p>
+    <h4>Glosario</h4>
+    <table>
+      <tbody>
+        <tr><td>Parte</td><td>Registro de una intervención de mantenimiento sobre una máquina.</td></tr>
+        <tr><td>Horómetro</td><td>Contador de horas de funcionamiento del equipo.</td></tr>
+        <tr><td>Plan por horas</td><td>Preventivo que se dispara al acumular un número de horas.</td></tr>
+        <tr><td>Criticidad</td><td>Importancia del equipo para la producción.</td></tr>
+        <tr><td>LOTO</td><td>Bloqueo y etiquetado de energías antes de intervenir.</td></tr>
+        <tr><td>Stock mínimo</td><td>Umbral de existencias para lanzar un aviso de reposición.</td></tr>
+        <tr><td>CSV</td><td>Archivo de valores separados por punto y coma, compatible con Excel.</td></tr>
+        <tr><td>IndexedDB</td><td>Almacenamiento del navegador donde se conservan los archivos.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s12">
+    <h3><span class="num">12</span>Buenas prácticas y seguridad de la información</h3>
+    <p class="kicker">Recomendaciones para no perder datos y mantener la trazabilidad.</p>
+    <h4>Copias de seguridad</h4>
+    <ol>
+      <li>Descarga el TXT al final de la jornada o cada semana.</li>
+      <li>Guarda las copias con la fecha en el nombre.</li>
+      <li>Comprueba periódicamente que una copia se importa correctamente.</li>
+      <li>Copia también la carpeta <code>GEMAO_documentos</code>.</li>
+      <li>Si necesitas los adjuntos en un solo archivo, usa la <strong>copia portátil con adjuntos</strong> (capítulo 26) dentro de su límite de 80 MB.</li>
+    </ol>
+    <pre>GEMAO_2026/
+├── GEMAO_mantenimiento_2026-01-31.txt
+├── GEMAO_mantenimiento_2026-02-28.txt
+├── GEMAO_inventario_2026-02-28.csv
+└── GEMAO_documentos/</pre>
+    <h4>Procedimiento de trabajo</h4>
+    <ul>
+      <li>Rellena el parte al terminar la intervención, no días después.</li>
+      <li>Anota siempre la lectura de horómetro si la máquina lo tiene.</li>
+      <li>Usa descripciones concretas: qué se revisó, qué se sustituyó y qué se observó.</li>
+      <li>No uses GEMAO como sustituto de permisos de trabajo ni documentación legal.</li>
+      <li>Revisa el checklist LOTO antes de cada preventivo.</li>
+    </ul>
+    <h4>Control de acceso</h4>
+    <p>Cualquiera que use el navegador donde está GEMAO puede ver los datos. Si compartes el equipo, protege tu sesión de usuario y descarga los datos al terminar.</p>
+    <h4>Límites de responsabilidad</h4>
+    <p>GEMAO es una herramienta de registro y organización. La información de seguridad, los procedimientos, las revisiones legales y las condiciones del fabricante deben prevalecer siempre sobre lo indicado en la aplicación.</p>
+    <div class="callout"><strong>Resumen.</strong> Guarda copia a diario, documenta cada intervención al momento y mantén una carpeta de archivo ordenada. Con esas tres costumbres, GEMAO conservará todo el historial de forma segura.</div>
+  </section>
+
+  <section id="s13">
+    <h3><span class="num">13</span>Idiomas: español, catalán e inglés</h3>
+    <p class="kicker">GEMAO puede trabajar en tres idiomas sin alterar los datos.</p>
+    <h4>Cambiar de idioma</h4>
+    <p>Usa el selector <strong>ES · CA · EN</strong> de la barra superior de GEMAO (o el del pie en el móvil). El cambio es inmediato y la preferencia queda guardada en el navegador.</p>
+    <ul>
+      <li>El idioma afecta a la <strong>interfaz, las fechas, los números</strong> y a las cabeceras de impresión e informe.</li>
+      <li>Los datos existentes <strong>no se traducen ni se modifican</strong>: descripciones, nombres de máquinas, notas y estados guardados permanecen tal y como los escribiste.</li>
+      <li>El archivo TXT mantiene siempre el mismo formato y los mismos valores, con independencia del idioma activo.</li>
+    </ul>
+    <h4>Manual en tres idiomas</h4>
+    <p>El centro de ayuda integrado en GEMAO respeta el idioma seleccionado y permite descargar el manual completo en HTML o TXT.</p>
+    <div class="callout info"><strong>Nota técnica.</strong> Los estados y tipos internos (Pendiente, En curso, Preventivo…) se guardan con su nombre original para no romper el formato del TXT ni las importaciones. Los códigos y campos técnicos son idénticos en los tres idiomas.</div>
+  </section>
+
+  <section id="s14">
+<h3><span class="num">14</span>Control del agua · RD 3/2023</h3>
+<p>La sección <strong>Control del agua</strong> añade un registro documental del agua de consumo en instalaciones interiores industriales. Incluye puntos, planificación, mediciones, boletines de laboratorio, limpiezas, equipos e incidencias. No sustituye el plan de control, el laboratorio ni la evaluación del responsable técnico.</p>
+<h4>1. Configura el alcance</h4>
+<p>En <strong>Control del agua → Configurar plan</strong>, identifica centro, responsable, referencia, versión, origen del suministro y si la actividad es alimentaria. Si hay captación propia o responsabilidades de operador, amplía el programa aplicable: el módulo no calcula todo el autocontrol de una zona de abastecimiento. En una empresa alimentaria se deben justificar tipos de análisis, parámetros y frecuencias en los procedimientos basados en el APPCC. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-628#a6-7" target="_blank" rel="noopener">[1] Arts. 65–70</a>.</p>
+<h4>2. Crea puntos y programa solo lo justificado</h4>
+<p>En <strong>Puntos y planes</strong>, añade código único, nombre, ubicación, tipo, uso, desinfectante y parámetros de campo. Para cada clase de actuación puedes definir un intervalo en días y una primera fecha prevista. Ambos vacíos significan <strong>sin programar</strong>, no «al día». La primera fecha es el primer vencimiento; los siguientes parten de la última actuación completa. Los registros incompletos no reinician el plazo.</p>
+<p>No existe una periodicidad diaria universal para todas las industrias en el RD 3/2023. El plan debe responder al origen del agua, uso, instalaciones, riesgos y requisitos aplicables; revisa los anexos y las instrucciones de la autoridad. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-628#ai-2" target="_blank" rel="noopener">[1] Anexo II</a>.</p>
+<h4>3. Identifica los equipos</h4>
+<p>En <strong>Equipos</strong>, registra código, aparato o kit, serie o lote, última verificación, próxima revisión prevista, certificado y procedimiento. Los controles conservan una copia de la ficha usada. La norma exige verificación y ajuste periódico de equipos in situ / en línea y documentar la última calibración; el programa no inventa un intervalo anual obligatorio. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-628#ai-3" target="_blank" rel="noopener">[1] Anexo III.B.4</a>.</p>
+<h4>4. Registra la actuación real</h4>
+<ul>
+<li><strong>Control de campo:</strong> fecha, hora, punto, persona que mide, procedimiento, equipos y resultados. Admite decimales con punto o coma. Vacío no equivale a cero. Los parámetros seleccionados sin evaluar dejan el registro incompleto.</li>
+<li><strong>Analítica de laboratorio:</strong> laboratorio, boletín, fecha y alcance declarado; añade o quita parámetros según el boletín real. La biblioteca es parcial y no acredita un análisis completo. «ND» no se transforma en cero y los valores censurados se comparan solo cuando permiten una conclusión.</li>
+<li><strong>Limpieza / mantenimiento:</strong> actuación, productos y condiciones reales cuando proceda, verificación posterior y parte de trabajo opcional. El programa no prescribe dosis de desinfectantes.</li>
+<li><strong>Evidencia:</strong> adjunta PDF, PNG o JPG de hasta 25 MB. Se guarda en Documentación y, si está conectada y autorizada, en la carpeta del PC. El TXT contiene su índice, no el archivo: conserva también los binarios y los certificados.</li>
+</ul>
+<p><strong>No pruebes el sabor de agua sospechosa.</strong> Usa «No evaluado por seguridad». Se conserva la limitación y no se da el control por completado.</p>
+<h4>5. Interpreta las referencias e investiga desviaciones</h4>
+<p>Las comparaciones precargadas son parciales: pH 6,5–9,5; turbidez ≤ 4 UNF en instalación interior; cloro libre ≤ 1 mg/L; cloro combinado ≤ 2 mg/L o dióxido ≤ 0,8 mg/L según el desinfectante; conductividad ≤ 2.500 µS/cm a 20 °C, y determinados parámetros de laboratorio. Se conservan los criterios aplicados a cada registro. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-628#ai" target="_blank" rel="noopener">[1] Anexo I</a>.</p>
+<p>El 0,2 mg/L de cloro libre se recoge como recomendación general para la red de distribución, no como mínimo legal universal de cualquier grifo industrial. No se precarga un máximo general de temperatura del RD 3/2023. Los objetivos internos se justifican en el punto y aparecen como <strong>Plan</strong>; no eliminan las referencias normativas. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-628#ai" target="_blank" rel="noopener">[1] Anexo I.C, nota 8</a>.</p>
+<p><strong>Dentro de referencias no significa «agua apta» ni cumplimiento completo.</strong> La superación de un indicador tampoco implica automáticamente no aptitud. Un resultado fuera de criterios o una deficiencia de trazabilidad abre un aviso interno. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-628#a6" target="_blank" rel="noopener">[1] Art. 6</a>.</p>
+<p>En <strong>Incidencias</strong>, clasifica el caso y documenta investigación, medidas, usuarios informados, comunicaciones, nueva muestra y referencia de cierre. Para documentar un cierre se exigen causa, medidas, verificación, fecha y referencia. La aplicación <strong>no notifica a SINAC, no comunica a la autoridad, no levanta restricciones ni envía avisos externos</strong>. Las actuaciones exigibles se revisan conforme a los arts. 22–25. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-628#a2-4" target="_blank" rel="noopener">[1] BOE</a>.</p>
+<h4>6. Consulta, rectifica y exporta</h4>
+<p>Filtra por periodo, punto, tipo, resultado o texto. El filtro inicial muestra el mes actual; <strong>Limpiar filtros</strong> muestra todo el histórico. Exporta los resultados a CSV o usa <strong>Informe / PDF</strong> para imprimir las fichas y el seguimiento vinculado. El detalle incluye criterios, equipos, boletín y responsable.</p>
+<p>Los controles guardados no se editan ni borran desde el módulo: <strong>Rectificar</strong> crea una nueva versión con motivo y conserva el original. Las incidencias anteriores no se cierran automáticamente. Los cambios de puntos, equipos e incidencias se conservan en el historial de agua exportable a CSV y en el TXT. No se impone un borrado por antigüedad.</p>
+<h4>Copias TXT y compatibilidad</h4>
+<p>La copia completa incorpora <code>[AGUA_CONFIG]</code>, <code>[AGUA_PUNTOS]</code>, <code>[AGUA_EQUIPOS]</code>, <code>[AGUA_REGISTROS]</code>, <code>[AGUA_INCIDENCIAS]</code> y <code>[AGUA_EVENTOS]</code>. Cada fila guarda datos estructurados en JSON escapado dentro del TXT. Puedes reemplazar o combinar copias; si dos controles con el mismo ID difieren, la combinación se cancela para no sobrescribir el histórico.</p>
+<p><strong>Antes de actualizar, descarga una copia desde el GEMAO anterior.</strong> Si cambias de origen, navegador o ruta, importa ese TXT en la nueva versión. Las versiones antiguas no conocen las secciones de agua y podrían eliminarlas al volver a guardar: no uses el mismo TXT simultáneamente con la versión anterior. Conserva aparte los archivos adjuntos.</p>
+<h4>Límites y fuentes</h4>
+<p>Identificación y fechas son declaradas y dependen del reloj del equipo. No hay autenticación, firma electrónica cualificada, sello de tiempo de confianza ni registro inviolable; el TXT puede editarse fuera de la aplicación. Para requisitos de auditoría reforzada se necesita una solución adicional. El módulo no es un programa PPCL / PSL de Legionella y no debe confundirse con sus obligaciones específicas.</p>
+<p>Fuente revisada el 18/11/2026: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-628" target="_blank" rel="noopener">[1] Real Decreto 3/2023, BOE-A-2023-628</a>. Validar el programa concreto con el responsable técnico y la autoridad sanitaria competente. La pestaña <strong>Criterios y alcance</strong> detalla las comparaciones y permite exportar el historial.</p>
+
+  </section>
+
+  <section id="s15">
+<h3><span class="num">15</span>Cámaras y neveras · temperaturas y gráficas</h3>
+<p>El módulo <strong>Cámaras y neveras</strong> registra temperaturas manuales por equipo, conserva imágenes originales de gráficas y genera un informe imprimible con <strong>los datos y las imágenes incrustadas</strong>. Es independiente del control del agua: los límites de frío no proceden del RD 3/2023.</p>
+<p><strong>Contador del menú lateral:</strong> indica cuántas cámaras y neveras están activas; no incluye las archivadas. Para ver las desviaciones, consulta la tarjeta <strong>Últimas lecturas fuera</strong> dentro del módulo.</p>
+<h4>1. Identifica cada equipo</h4>
+<p>Pulsa <strong>Nuevo equipo</strong> y completa código único, nombre y ubicación. Selecciona cámara frigorífica, cámara de congelación, nevera, congelador u otro equipo. Puedes vincularlo a una máquina de mantenimiento existente, sin duplicarla. Desde <strong>Maquinaria → botón del termómetro</strong> se abren sus equipos asociados; si no tiene ninguno, se propone la primera ficha con los datos de la máquina.</p>
+<p>Indica el producto o uso, el responsable, la sonda / termómetro y la referencia de verificación. Define mínimo, máximo o ambos, con su procedimiento o justificación. No se precarga un rango legal universal: debe establecerse según el producto, proceso y procedimiento aplicable. Los extremos se consideran incluidos en el rango. Si faltan ambos límites se muestra <strong>Sin límites definidos</strong>, nunca una conformidad automática.</p>
+<p>Archivar un equipo conserva el histórico e impide nuevas lecturas y cargas mientras siga archivado. La máquina asociada no se puede eliminar si participa en el histórico de frío; conserva su ficha para mantener la trazabilidad.</p>
+<h4>2. Registra la lectura real</h4>
+<p>En <strong>Registrar lectura</strong>, selecciona equipo, fecha, hora, temperatura en °C y persona responsable. Se admiten temperaturas negativas y decimales con coma o punto. <strong>Vacío no es cero.</strong> Puedes anotar el instrumento, las observaciones y la actuación o referencia de seguimiento ante una desviación.</p>
+<p>La tarjeta muestra la última lectura con su fecha: <strong>no es una temperatura en directo</strong>. Cada lectura guarda una copia de la ficha y de sus límites. Cambiar el rango actual no recalcula ni altera los registros anteriores.</p>
+<p>Para corregir un error, abre <strong>Lecturas → Ver → Rectificar</strong> y justifica el cambio. Se añade una versión nueva; no se borra el original. La rectificación conserva el equipo y los límites históricos de la lectura original. Por defecto se muestran las versiones vigentes; activa el histórico para ver también las rectificadas.</p>
+<h4>3. Carga las imágenes de las gráficas</h4>
+<ol>
+<li>Pulsa <strong>Cargar gráficas</strong> y selecciona o arrastra archivos <strong>PNG, JPG o WEBP</strong>. Límite: 15 MB y 40 megapíxeles por imagen; hasta 20 archivos y 100 MB en una carga. No se admiten PDF, SVG ni archivos de otro tipo solo renombrados.</li>
+<li>Asocia las imágenes al equipo e indica el <strong>periodo que representan</strong>, distinto de la fecha de carga. Una carga múltiple comparte equipo y periodo; se puede ajustar después la ficha de cada imagen.</li>
+<li>Indica quién las carga y, si procede, título, registrador de origen y observaciones. Los archivos originales no se recortan ni se sustituyen por miniaturas. Se calcula una huella SHA-256 cuando el navegador dispone de esa función.</li>
+<li>En <strong>Gráficas cargadas</strong>, usa <strong>Ver original</strong> para ampliar o descargar; <strong>Ficha</strong> permite cambiar título, periodo, notas y estado de archivo. Archivar no borra el original. El cambio queda en el historial local.</li>
+</ol>
+<p>Los originales se guardan en IndexedDB del navegador. Si hay una carpeta conectada y autorizada, se intenta además una copia en <code>GEMAO_temperaturas/CODIGO_EQUIPO/</code>; se informa cuántos archivos se han copiado. Las imágenes aparecen también en el índice de Documentación, protegidas frente al borrado genérico mientras estén vinculadas a una gráfica.</p>
+<p><strong>Si solo se ha importado el TXT, puede existir la ficha sin la imagen.</strong> Restaura una copia portátil, vuelve a conectar su carpeta o usa <strong>Ver original → Restaurar original</strong> y selecciona exactamente el mismo archivo. Si quieres incorporar una imagen distinta, crea una gráfica nueva.</p>
+<h4>4. Prepara el informe con datos e imágenes</h4>
+<p>Pulsa <strong>Preparar informe</strong> o <strong>Informe / PDF</strong>. Elige uno o varios equipos, periodo, lecturas, gráficas, versiones rectificadas y/o gráficas archivadas. También hay un acceso al informe desde cada equipo, lectura o imagen. El informe usa las opciones que indiques: <strong>no hereda la búsqueda de texto ni el filtro de resultado</strong>.</p>
+<ul>
+<li>Incluye ficha del equipo y máquina asociada, periodo, responsable de elaboración / revisión, tabla de lecturas con los límites guardados, valoración, instrumento, observaciones y actuaciones.</li>
+<li>El resumen de mínima, máxima y media se calcula <strong>solo a partir de las lecturas manuales vigentes seleccionadas</strong>, no de los extremos continuos del registrador. No se duplican las versiones rectificadas.</li>
+<li>Incluye cada <strong>imagen original</strong>, con título, equipo, máquina histórica cuando existe, periodo completo, archivo, dimensiones, autor de carga y huella disponible. Por defecto, cada gráfica comienza en una página nueva y se ajusta sin recortar.</li>
+<li>Las gráficas se incluyen por <strong>solapamiento de periodos</strong>. Una imagen mensual puede aparecer en un informe semanal, identificando siempre el periodo completo de la imagen.</li>
+<li>Se comprueba que los originales se puedan leer antes de preparar el documento. Si falta alguno o no coincide con su ficha, se bloquea la generación salvo que autorices expresamente un informe con avisos. Esos originales ausentes <strong>no se presentan como imágenes adjuntas</strong>.</li>
+</ul>
+<p>Tras preparar, pulsa <strong>Imprimir / Guardar PDF</strong> y elige la impresora o «Guardar como PDF» de tu navegador. Puedes descargar un <strong>informe HTML autónomo con sus imágenes incrustadas</strong>, abrirlo e imprimirlo sin la aplicación. Los menús de GEMAO no se imprimen. Revisa que la resolución del original permita leer sus ejes y datos.</p>
+<h4>5. Copias y traslado a otro equipo</h4>
+<p>El TXT general incorpora <code>[FRIO_EQUIPOS]</code>, <code>[FRIO_LECTURAS]</code>, <code>[FRIO_GRAFICAS]</code> y <code>[FRIO_HISTORIAL]</code>. Guarda los datos y el índice, <strong>no los binarios de las imágenes</strong>. El CSV exporta las lecturas filtradas, tampoco las imágenes.</p>
+<p>En <strong>Copia con imágenes</strong>, descarga el JSON portátil de todo el módulo de frío, incluidas gráficas archivadas, lecturas y versiones, histórico y referencias de máquinas. No se aplican los filtros. Si falta un original, la copia se bloquea por defecto; solo se permite una copia marcada INCOMPLETA si la autorizas.</p>
+<p>Para restaurar, selecciona ese JSON y revisa el resultado de la validación. Puedes <strong>combinar</strong> o <strong>reemplazar solo temperaturas</strong>, después de confirmar que conservas una copia previa. La combinación cancela los conflictos de un mismo ID de lectura o de original y las rectificaciones incompatibles, para no sobrescribir el histórico. No se sustituyen el perfil, agua, partes ni inventario; las máquinas existentes se conservan. Reemplazar retira los antiguos datos de frío del índice, no borra archivos de la carpeta del PC.</p>
+<p>La copia portátil admite hasta 150 MB de originales antes de codificar; el JSON de restauración, hasta 220 MB. Para un archivo mayor, conserva el TXT y la carpeta completa <code>GEMAO_temperaturas</code> con sus originales. Guarda además el TXT general y los demás archivos adjuntos: <strong>la copia de frío no contiene el agua, partes, inventario ni los binarios de otros documentos</strong>.</p>
+<h4>Actualización segura y límites</h4>
+<p><strong>Antes de actualizar:</strong> descarga el TXT desde tu GEMAO anterior y conserva sus adjuntos. Si cambia el origen, navegador o ruta del HTML, importa ese TXT en esta versión. Un cambio de ruta no garantiza compartir el almacenamiento local. No vuelvas a guardar el mismo TXT con una versión antigua que no reconozca las secciones FRIO_*, porque podría perderlas. Para futuras migraciones de frío usa también la copia con imágenes.</p>
+<p>Este módulo no lee sondas, no hace OCR de gráficas ni envía alarmas externas. No demuestra temperaturas continuas ni la conformidad de alimentos o productos. No se deben confundir límites configurados con límites normativos universales. Las identidades y fechas son declaradas y dependen del reloj local; el historial no es inviolable ni lleva firma cualificada. Aplica tu procedimiento de actuación y conserva las evidencias originales.</p>
+
+  </section>
+
+  <section id="s16">
+<h3><span class="num">16</span>Mantenimiento programado · equipo, periodicidad y periodo</h3>
+<p class="help-kicker">Crea varios planes para el mismo equipo, revisa sus fechas en el calendario y registra las actuaciones antes de generar el resumen.</p>
+<h4>1. Crear y asignar un plan</h4>
+<ol><li>Crea la máquina en <strong>Maquinaria</strong> o el equipo en <strong>Cámaras y neveras</strong>. No se añaden equipos de ejemplo.</li><li>Entra en <strong>Mantenimiento programado → Nuevo plan periódico</strong>, o pulsa el acceso de calendario de la ficha de una máquina / equipo de frío.</li><li>Selecciona el equipo, un código único, el nombre del trabajo y la periodicidad. Añade instrucciones, responsable previsto y duración estimada si procede.</li><li>Indica la <strong>primera fecha prevista</strong> y, opcionalmente, el último día de vigencia. Comprueba las primeras fechas antes de guardar.</li></ol>
+<p>Un equipo admite varios planes independientes, por ejemplo inspección semanal, limpieza mensual y servicio bimestral. Si una cámara ya tiene una máquina asociada, evita crear dos planes para el mismo trabajo en ambas fichas. En el mismo formulario puedes definir <strong>artículos y productos previstos</strong> (capítulo 24) y <strong>comprobaciones por tarea</strong> (capítulo 26).</p>
+<h4>2. Periodicidades y meses naturales</h4>
+<p><strong>Bimestral significa cada dos meses.</strong> No se utiliza la palabra ambigua «bimensual» en la selección de frecuencias.</p>
+<table class="help-table"><thead><tr><th>Periodicidad</th><th>Regla</th></tr></thead><tbody>
+<tr><td>Una sola vez / diaria</td><td>Solo la primera fecha / cada día.</td></tr><tr><td>Semanal</td><td>Cada 7 días, en el mismo día de la semana.</td></tr><tr><td>Cada 2 semanas / quincenal</td><td>Son opciones distintas: cada 14 días / cada 15 días.</td></tr><tr><td>Mensual</td><td>Cada mes natural.</td></tr><tr><td><strong>Bimestral</strong></td><td><strong>Cada 2 meses</strong>. No significa dos veces al mes.</td></tr><tr><td>Trimestral / cuatrimestral</td><td>Cada 3 / 4 meses.</td></tr><tr><td>Semestral / anual</td><td>Cada 6 / 12 meses.</td></tr><tr><td>Personalizada</td><td>Un número entero de días entre 1 y 36.500.</td></tr></tbody></table>
+<p>Las fechas se anclan a la primera prevista, no a la última ejecución. Por ejemplo, un plan mensual del 31 de enero continúa el 28 (o 29) de febrero, el 31 de marzo, el 30 de abril… Un plan anual del 29 de febrero utiliza el 28 en años no bisiestos y recupera el 29 cuando corresponde. No se convierten meses en intervalos de 30 días. Si una fecha cae en sábado o domingo, se traslada al lunes siguiente; los festivos no se ajustan automáticamente.</p>
+<h4>3. Consultar la agenda y el calendario</h4>
+<ul><li><strong>Planes por equipo:</strong> muestra la primera fecha sin realización de cada plan, aunque sea de meses anteriores.</li><li><strong>Filtro Tipo / periodicidad:</strong> en Planes y en el calendario puedes limitar la lista a semanal, mensual, trimestral, etc. Los contadores junto a cada tipo indican cuántos planes hay y se recalculan con el equipo y la búsqueda.</li><li><strong>Agenda del periodo:</strong> lista todas las fechas previstas entre Desde y Hasta, ambas incluidas, y su estado.</li><li><strong>Trabajos realizados:</strong> se filtra por la fecha real de ejecución. Activa el histórico para incluir registros anulados, claramente identificados.</li><li>El calendario mensual conserva los partes y las revisiones simples y añade las repeticiones de cada plan. Toca un día para registrar una actuación o ver su registro.</li><li>Si la fecha real y la prevista no coinciden, se muestra también la ejecución en su día real, distinguida como tal. No son dos realizaciones.</li><li>El filtro de equipo del calendario limita la vista; para un equipo de frío asociado se muestran también los partes de su máquina. Los avisos de atrasos permiten revisar el conjunto completo.</li></ul>
+<p>Los filtros de fechas de la nueva sección afectan a agenda y realizados; no ocultan planes ni eliminan atrasos globales. Un informe o tabla admite hasta diez años por selección. Los informes muy extensos requieren reducir el periodo o elegir un equipo, sin recortar filas silenciosamente.</p>
+<h4>4. Registrar el mantenimiento realmente efectuado</h4>
+<ol><li>En la fecha prevista, pulsa <strong>Registrar realización</strong>.</li><li>Confirma la fecha prevista y escribe la <strong>fecha real</strong>, la persona responsable y el trabajo efectuado. No se admiten realizaciones futuras.</li><li>Las horas son opcionales: vacío significa no indicado; cero significa cero declarado.</li><li>Si se realizó antes, indica el motivo de anticipación. Si hubo una incidencia, el seguimiento o acción posterior es obligatorio. El resultado «con incidencia» registra la actuación, pero no acredita que la incidencia esté resuelta.</li><li>Opcionalmente, vincula un parte preventivo Finalizado / Cerrado de la misma máquina (o de la máquina asociada al equipo de frío), o indica una referencia externa. Se propone la copia de sus datos; revísala antes de guardar.</li><li>Guarda. Esa fecha pasa a realizada y la primera pendiente se recalcula sin desplazar otras fechas.</li></ol>
+<p>La planificación <strong>no crea partes automáticamente</strong>. Puedes preparar un preventivo desde una fecha prevista con <strong>Crear parte</strong> (capítulo 25). Registrar una realización no descuenta stock, no modifica el horómetro ni mueve la revisión simple de la máquina. Los partes ordinarios siguen conservando su funcionamiento por horas / días. Vincular un parte deja una copia histórica; una modificación posterior del parte no cambia el registro. Los partes vinculados no se pueden borrar mientras formen parte del histórico.</p>
+<h4>5. Cambiar planes, pausar y rectificar</h4>
+<ul><li>Editar un plan requiere motivo y conserva las fichas anterior y nueva en su historial local.</li><li>Después de cualquier registro, incluso anulado, quedan bloqueados el equipo, la primera fecha y la periodicidad. Crea otro plan si necesitas cambiar esos elementos. Las instrucciones y responsables anteriores se conservan dentro de los registros.</li><li><strong>Pausar</strong> excluye previsiones desde hoy o una fecha futura, sin ocultar actuaciones registradas ni atrasos anteriores. <strong>Reanudar</strong> cierra la pausa y recupera la secuencia original, sin reiniciarla desde cero. Las fechas entre el inicio y el último día de pausa, ambos incluidos, se excluyen.</li><li>Archivar un equipo de frío no pausa sus planes: revisa expresamente las tareas que dejen de ser aplicables.</li><li>Un registro no se sobrescribe ni se borra. Usa <strong>Anular / rectificar</strong>, indica motivo y registra la realización correcta. El original anulado se conserva y no cuenta en los totales. Si cancelas el nuevo formulario, la fecha permanece pendiente.</li></ul>
+<h4>6. Informe final por equipo y periodo</h4>
+<p>En <strong>Informe por equipo / Resumen-PDF</strong>, elige un equipo o todos, y las fechas del periodo. El resumen no depende de la búsqueda ni del filtro de estado de la tabla. Incluye:</p>
+<ul><li>Resumen de actuaciones previstas, realizadas, pendientes, vencidas y ejecuciones del periodo, agrupado por equipo.</li><li>Planes, periodicidad, vigencia, primera pendiente global y próxima fecha prevista posterior al periodo seleccionado.</li><li>El cumplimiento por <strong>fecha prevista</strong>: una realización se incluye aunque su ejecución sea de otro periodo, indicando esa fecha real.</li><li>Una segunda tabla por <strong>fecha real</strong>, para registrar los trabajos efectivamente efectuados en el periodo, aunque fueran previstos en otro mes. No se suman las dos tablas para contar trabajos.</li><li>Responsables, trabajo, horas declaradas, incidencias / seguimiento, anticipaciones, referencias y, si se solicita, un anexo de anulaciones sin contarlas como realizadas.</li></ul>
+<p>Revisa el resumen y pulsa <strong>Imprimir / PDF</strong> para usar «Guardar como PDF» del navegador, o descarga el <strong>HTML autónomo</strong>, consultable sin conexión. El estado es el conocido al generar el documento con los planes actuales; no pretende reconstruir qué se sabía en una fecha pasada. Los registros conservan su ficha histórica.</p>
+<h4>7. Hoja diaria de mantenimiento (PDF)</h4>
+<p>El botón <strong>Hoja del día</strong> de Mantenimiento programado y del Calendario, y el botón <strong>Hoja diaria PDF</strong> del detalle de un día, generan una hoja imprimible en A4 con las actuaciones previstas de esa fecha. Respeta el filtro de equipo y de tipo / periodicidad del calendario.</p>
+<ul><li>Cabecera con empresa, planta, fecha, alcance y periodicidad.</li><li>Una ficha por actuación: equipo (y equipo principal si es un componente), plan, periodicidad, responsable, duración y estado.</li><li><strong>Trabajo a realizar:</strong> instrucciones del plan y comprobaciones con casilla.</li><li><strong>Material a utilizar:</strong> artículo, cantidad y uso previsto, con casilla; si no hay material, una línea para anotar lo utilizado.</li><li><strong>Validación:</strong> realizado, sin incidencias, con incidencia, no realizado / aplazado, hora de inicio y fin, operario, firma y observaciones.</li></ul>
+<p>La hoja es una previsión de trabajo: no registra la realización ni descuenta existencias. Para dejar constancia, registra la actuación en GEMAO o crea un parte desde la fecha prevista.</p>
+<h4>8. Copia de seguridad y actualización</h4>
+<p>El TXT general añade <code>[MANT_PLANES]</code>, <code>[MANT_REGISTROS]</code> y <code>[MANT_HISTORIAL]</code>, con las fichas y el histórico. El CSV exporta la pestaña y filtros actuales para consulta, pero <strong>no sustituye al TXT como copia restaurable</strong>.</p>
+<p>Combinar un TXT antiguo sin estas secciones conserva los planes existentes. Reemplazar todo con un TXT antiguo los elimina, con aviso previo. Los conflictos en registros históricos o las secciones dañadas cancelan la importación sin aplicar cambios parciales. Conserva una copia antes de actualizar.</p>
+<p>La copia de frío con imágenes mantiene su alcance: temperaturas, gráficas y originales; <strong>no contiene los planes de mantenimiento</strong>. Descarga también el TXT general y los demás adjuntos. Si reemplazar una copia de frío quitaría equipos que tienen planes periódicos, se cancela esa restauración: utiliza Combinar para conservar sus fichas e histórico. El archivo HTML es el programa, no una copia de los datos. Los avisos solo se ven dentro de GEMAO; no hay notificaciones externas, conexión automática con sensores, control multiusuario ni calendario de terceros. Identidades y horas son declaradas y dependen del reloj local; el historial no es inviolable ni una certificación.</p>
+
+  </section>
+
+  <section id="s17">
+<h3><span class="num">17</span>Importación externa · equipos, proveedores, repuestos, partes y planes</h3>
+<p><strong>Una base de datos completa, varias categorías de intercambio.</strong> GEMAO mantiene el TXT general con partes, firmas, inventario, perfil, planes periódicos, agua, frío y el registro de cargas. Los CSV/TXT externos incorporan únicamente la categoría elegida: un catálogo, el histórico de partes o los planes periódicos. No dividas la base activa en un archivo de equipos y otro de proveedores.</p>
+<h4>1. Antes de empezar</h4>
+<ol><li>Desde la aplicación anterior de GEMAO, descarga una copia del TXT general. Conserva también las imágenes de frío y los demás originales: el TXT no incluye los binarios.</li><li>Si cambias de HTML, ruta, navegador o dirección, restaura primero ese TXT general en GEMAO 1.8. No presupongas que compartirá el almacenamiento de otra ruta.</li><li>Abre <strong>Importación externa</strong> en el menú, o el acceso desde Base de datos, Maquinaria, Inventario, Partes o Mantenimiento programado. Elige Equipos, Proveedores, Repuestos, Partes de trabajo o Mantenimiento programado.</li><li>No conectes el TXT original de la otra aplicación como archivo activo de GEMAO. La importación externa solo lo lee; la conexión de archivo está reservada para el TXT general con el formato de GEMAO.</li></ol>
+<h4>2. Formatos de entrada y lectura</h4>
+<p>Se admiten tablas CSV, TXT y TSV con <strong>una primera fila de cabeceras</strong>, separadas por punto y coma, coma, tabulador o barra vertical. Se leen comillas dobles, comillas escapadas y saltos de línea dentro de celdas entrecomilladas. Se detecta UTF-8 y, si no es UTF-8 válido, Windows-1252 (ANSI occidental); también UTF-16 LE/BE con BOM o patrón de ceros. Puedes cambiar la codificación y el separador y volver a leer sin importar. Revisa siempre los acentos de la muestra: ninguna detección automática puede resolver todos los archivos.</p>
+<p>Límites por carga: <strong>12 MB, 20.000 registros, 80 columnas y 16.000 caracteres por celda</strong>. Los campos de ficha admiten hasta 500 caracteres; dirección, 1.000; notas y condiciones, 8.000. Divide los archivos mayores. Los libros XLS/XLSX, PDFs, JSON y bases de datos binarias deben exportarse primero a CSV o TXT. El programa no conecta con la otra aplicación ni importa sus adjuntos.</p>
+<h4>3. Revisar la correspondencia de columnas</h4>
+<p>El asistente propone equivalencias conocidas en español, catalán e inglés. <strong>Revisa cada columna y el primer valor no vacío</strong>: la propuesta no certifica que ambos campos signifiquen lo mismo. Puedes elegir «No importar este campo». Una columna no puede asignarse a dos destinos. Las columnas no asignadas se enumeran en la comparación y requieren confirmación para omitirlas.</p>
+<table><thead><tr><th>Columna de Equipos.txt</th><th>Destino GEMAO</th></tr></thead><tbody><tr><td>ID_EQUIP</td><td>Código de equipo, clave de coincidencia.</td></tr><tr><td>Codi</td><td>Referencia de origen. No sustituye al ID interno.</td></tr><tr><td>Equip</td><td>Nombre del equipo.</td></tr><tr><td>Model</td><td>Modelo.</td></tr><tr><td>Nº serie</td><td>Número de serie, conservado como texto.</td></tr><tr><td>Data posada en marxa</td><td>Fecha de puesta en marcha. <strong>No es la próxima revisión.</strong></td></tr></tbody></table>
+<p>Los números de serie, códigos, referencias, teléfonos y NIF se leen como texto, por lo que no se eliminan sus ceros iniciales. Se recortan los espacios exteriores de las celdas. La comparación de claves ignora mayúsculas/minúsculas, espacios exteriores y diferencias equivalentes de escritura Unicode; no utiliza coincidencias aproximadas ni renumera los códigos existentes.</p>
+<p>Selecciona <strong>día/mes/año</strong> o <strong>mes/día/año</strong> para fechas numéricas. ISO <code>AAAA-MM-DD</code> es inequívoco; se aceptan fechas con mes abreviado o completo en español, catalán e inglés, por ejemplo <code>7-Abr-2001</code>. Se rechazan días inexistentes y años fuera de 1900–9999. Una puesta en marcha futura se muestra con aviso. Para importes, elige coma o punto decimal, <strong>sin separadores de miles</strong>; en Partes de trabajo cada celda puede usar coma o punto, como en el archivo de órdenes históricas. Stock, mínimos y precios admiten coma o punto decimal y hasta 6 decimales según la unidad del artículo; <code>ud.</code> requiere enteros. Los plazos requieren enteros no negativos. No se redondean automáticamente.</p>
+<h4>4. Identificación y modo de carga</h4>
+<ul><li><strong>Equipos, repuestos, partes y planes:</strong> coincidencia por su código estable, no por el ID interno. Si vas a cambiar códigos, corrige antes la ficha o la exportación para que no se interprete como una ficha nueva.</li><li><strong>Proveedores:</strong> elige código propio, nombre exacto normalizado o NIF/CIF. Si una ficha antigua no tiene código, usa su nombre para identificarla y asignar el código en la misma carga. Si tampoco coincide con seguridad, revisa manualmente: el programa no une proveedores por parecido ni mezcla fichas con el mismo nombre.</li><li><strong>Solo añadir nuevos:</strong> opción inicial. Las coincidencias se muestran como omitidas; no se modifican.</li><li><strong>Añadir y actualizar coincidencias:</strong> crea los registros nuevos y actualiza solo los campos asignados con contenido.</li><li><strong>Solo actualizar coincidencias:</strong> no crea fichas para las claves desconocidas.</li></ul>
+<p>Las altas de catálogo requieren nombre y, en equipos/repuestos, código. Un proveedor nuevo por NIF o nombre puede crearse sin código. Los partes requieren código de orden y equipo; el operario puede crearse desde el propio lote. Las claves repetidas dentro del lote, varias coincidencias en la base o las colisiones de proveedor bloquean la carga completa. No se descarta silenciosamente una fila duplicada. Un archivo con errores se corrige y se vuelve a cargar; no hay importación parcial de las filas válidas.</p>
+<h4>5. Qué se conserva y qué se actualiza</h4>
+<p><strong>Las columnas ausentes, los campos no asignados y las celdas vacías no borran valores existentes.</strong> Un cero numérico explícito sí es un valor. Para borrar intencionadamente un campo, edita su ficha en GEMAO. Los registros que no aparezcan en el archivo se conservan y los IDs internos permanecen intactos, junto con los vínculos a partes, repuestos, frío y planes.</p>
+<p>La importación de equipos no admite horómetros, intervalos, próxima revisión, planes, realizaciones ni históricos. Las altas sin esos datos empiezan sin programación y con horómetro 0. Para un equipo nuevo sin tipo se utiliza «Otra»; sin criticidad, «Media»; sin estado, el seleccionado en el asistente (inicialmente <strong>«En revisión»</strong>). Estos valores de alta no sustituyen los de una ficha existente y deben revisarse antes de ponerla en servicio.</p>
+<p><strong>Orden recomendado:</strong> equipos, proveedores, repuestos, planes y, por último, partes (necesitan el equipo y el operario). En repuestos, el proveedor se resuelve por código o nombre único, y la máquina por código. Si se incluyen código y nombre de proveedor deben identificar la misma ficha. Una referencia desconocida o ambigua bloquea el lote; no se crean fichas ficticias. Una celda vacía conserva el vínculo actual.</p>
+<p><strong>Existencias protegidas:</strong> el stock no se aplica salvo que marques «Aplicar las existencias del archivo». Es una <strong>cantidad absoluta</strong>, no una entrada que se suma. Se añade un movimiento de ajuste cuando cambia y se guarda el antes/después en el registro del lote. Repetir la misma carga sin cambios no vuelve a ajustar. Sin autorización, las fichas existentes conservan el stock y las altas nuevas empiezan en 0; mínimo y precio sí pueden actualizarse si se asignan.</p>
+<p><strong>Partes de trabajo:</strong> la categoría Partes de trabajo importa órdenes históricas con columnas como <code>Nº Albarà</code>, <code>FECHA</code>, <code>ID_EQUIP</code>, <code>OPERARIO</code>, <code>TIPO</code>, <code>HORAS</code>, <code>COSTE</code> y <code>OBSERVACIONES</code>. La clave es el código de la orden; el equipo se resuelve por su código y debe existir en Maquinaria. El operario se busca por nombre: si no existe, se crea una ficha interna al guardar el lote y se indica en la vista previa. El tipo se traduce desde catalán o inglés (CORRECTIU, PREVENTIU, MILLORA, etc.). El estado inicial es <strong>Finalizado</strong> y el coste importado se registra como mano de obra. No se importan repuestos consumidos, firmas, imágenes ni documentos adjuntos; esos datos deben completarse en GEMAO si procede.</p>
+<h4>6. Comparar, confirmar y respaldar</h4>
+<ol><li>Pulsa <strong>Analizar y comparar</strong>. Verás altas, actualizaciones, sin cambios, omitidos y errores. Puedes filtrar, abrir el detalle de una fila y comparar valores actuales/propuestos. Las filas visibles se paginan; el análisis siempre incluye el lote completo.</li><li>Descarga el <strong>informe CSV de la comparación</strong> para revisar líneas, errores y avisos. No es una copia restaurable ni garantiza que hayas guardado el lote.</li><li>Si no hay errores y hay cambios, pulsa Confirmar. Revisa el resumen y confirma que has guardado la copia anterior. Puedes cancelar sin modificar datos.</li><li>El lote se guarda en una única operación local: si el almacenamiento está lleno o bloqueado, se restaura el estado anterior. Si algo cambia en la base después de comparar, se exige un nuevo análisis.</li><li>Después, descarga un <strong>TXT general actualizado</strong>. Si tienes un TXT GEMAO conectado, se intenta actualizar con el mecanismo habitual; comprueba el indicador de guardado. Un fallo de escritura al archivo conectado no deshace un lote ya guardado en el navegador.</li></ol>
+<p>El registro de lotes conserva fecha del reloj local, categoría, nombre del archivo, operador declarado, modo, campos y recuentos, y los ajustes de stock. No guarda una copia del archivo externo, no es una auditoría inviolable y no ofrece deshacer una carga ya guardada. Para volver atrás, restaura tu copia completa anterior y sus originales si procede.</p>
+<h4>7. Plantillas, exportaciones y TXT general</h4>
+<p>El asistente permite descargar una <strong>plantilla vacía</strong> y un CSV del <strong>catálogo o histórico actual completo</strong>, sin los filtros de otras pantallas. El paquete incluye una plantilla por categoría y una guía. Estas exportaciones no contienen los planes, históricos ni adjuntos; el CSV tampoco sustituye el TXT general. Para evitar fórmulas activas en hojas de cálculo, los textos que empiezan por <code>=</code>, <code>+</code>, <code>-</code> o <code>@</code> se anteponen con apóstrofo: revísalo si reutilizas un CSV como entrada y no confundas esa protección con el contenido original.</p>
+<p>El TXT 1.4 añade la referencia de origen a los tres catálogos, la puesta en marcha a equipos, código/NIF/dirección a proveedores, y <code>[IMPORT_CATALOGOS]</code>. Todos se conservan al editar fichas y exportar/restaurar con esta versión. Combinar TXT generales sigue identificando por <strong>ID interno</strong>, no por códigos: para archivos de otra aplicación usa este asistente, no «Combinar TXT general». Al combinar un TXT anterior que carezca de las nuevas columnas se conservan esos campos actuales. Reemplazar todo sigue siendo una restauración completa y puede retirarlos si la copia no los contiene.</p>
+<p><strong>No alternes ediciones con versiones anteriores:</strong> pueden descartar los nuevos campos o secciones al guardar. La entrega está vacía. Se han comprobado en un entorno aislado los 163 equipos y los catálogos preparados de 546 recambios y 71 proveedores. Estos catálogos se entregan por separado, no están precargados ni incluidos en este ZIP. El Recambios.txt original usa comillas simples y requiere el CSV adaptado; no se afirma compatibilidad automática con cualquier formato externo.</p>
+
+  </section>
+
+  <section id="s18">
+<h3><span class="num">18</span>Buscar con tres caracteres · partes, operarios y proveedores</h3>
+<p>En los listados y selectores incorporados a esta versión puedes localizar registros escribiendo <strong>tres caracteres o más</strong>. Sirve un fragmento del nombre o del código, no solo sus primeras letras. Se ignoran mayúsculas, minúsculas y acentos; también se admiten números para códigos, NIF y teléfonos. Los espacios exteriores no cuentan. No hay consultas a servicios externos ni se crean fichas al buscar.</p>
+<h4>1. Listados de Partes, Operarios e Inventario</h4>
+<ul><li><strong>Partes:</strong> el buscador de la pantalla y el de la barra superior filtran desde tres caracteres. Se localiza por código o descripción del parte, equipo/código de máquina, tipo, materiales, observaciones, operario/empresa y datos de proveedores de los repuestos vinculados actualmente. Se mantienen los demás filtros activos.</li><li><strong>Operarios:</strong> busca por nombre, empresa, especialidad, correo, teléfono o notas. También aparece el operario principal cuando está configurado. El filtro Interno/Externo continúa funcionando.</li><li><strong>Inventario:</strong> la búsqueda incluye repuesto, código, ubicación, equipo y datos actuales del proveedor: nombre, código, NIF, contacto y referencia. El selector de proveedor también se puede buscar.</li></ul>
+<p>Con una o dos letras, el texto <strong>todavía no filtra</strong> y se indica cuántos caracteres faltan. La lista sigue mostrando los registros permitidos por los demás filtros. Al borrar la búsqueda vuelven a mostrarse. Esto evita presentar una lista vacía como si no hubiera datos por haber escrito solo una letra.</p>
+<h4>2. Elegir una ficha dentro de un formulario</h4>
+<p>Los campos de <strong>operario, proveedor y equipo</strong> del parte o de otras fichas muestran un buscador con lupa. También se incorpora a la selección de un parte vinculado y al equipo de un plan. Las listas pequeñas de estado, prioridad o tipo no cambian.</p>
+<ol><li>Haz clic en el campo y escribe al menos tres caracteres. Por ejemplo, <code>gar</code> localiza García y <code>sum</code> localiza Suministros.</li><li>Se muestran coincidencias con el nombre y datos que ayudan a distinguirlas. Selecciona con el ratón/tacto o con <strong>flechas ↑/↓ e Intro</strong>.</li><li>La ficha elegida conserva su <strong>ID interno</strong>. No se copia solo el nombre ni se reasignan documentos o históricos.</li><li>Si no quieres buscar o el nombre/código tiene menos de tres caracteres, pulsa la <strong>flecha del extremo derecho</strong> para consultar la lista completa. Se muestra por bloques; las flechas del teclado permiten seguir recorriéndola.</li><li>Pulsa <strong>Esc</strong> para cancelar la búsqueda y conservar la selección anterior. El primer Esc cierra el buscador; no cierra el formulario. Un segundo Esc puede cerrar el formulario con el comportamiento habitual.</li></ol>
+<p><strong>Escribir no equivale a seleccionar.</strong> Si has cambiado el texto pero no has elegido una coincidencia, no se permite guardar ese formulario. Se solicita seleccionar un resultado o cancelar con Esc. Así no se guarda por error el proveedor u operario anterior mientras se está mostrando otro nombre escrito.</p>
+<p>El botón con <strong>×</strong> quita expresamente una selección. En filtros vuelve a «Todos»; en el proveedor de un repuesto, a «Sin proveedor». En un campo obligatorio de máquina/equipo tendrás que elegir otra ficha antes de guardar. No se borran registros del catálogo.</p>
+<p>Se muestran inicialmente hasta 50 coincidencias para mantener la respuesta ágil. «Mostrar más» permite acceder al resto; no se descartan resultados. La ventana se coloca dentro del espacio disponible de la pantalla y funciona en claro, oscuro y móvil.</p>
+<h4>3. Localizar proveedores aunque no tengan repuestos</h4>
+<p>Desde <strong>Proveedores en el menú lateral</strong> se abre su listado completo, con nombre, código, NIF, datos de contacto y número de repuestos vinculados. Pulsa <strong>Ver ficha</strong> para consultar o editar todos los datos. El acceso anterior <strong>Inventario → Proveedores</strong> también se conserva y abre el directorio en una ventana. Escribe tres caracteres del nombre, código, NIF, contacto, correo, teléfono, dirección o referencia. Se ven también proveedores que todavía no tienen repuestos asignados.</p>
+<p>«Ver ficha» abre el proveedor elegido. «Nuevo proveedor» crea una ficha nueva de la manera habitual. El listado conserva la búsqueda mientras lo cierras y lo vuelves a abrir; «Limpiar» la retira. Las listas grandes se muestran por bloques de 100 fichas y permiten seguir mostrando las demás.</p>
+<h4>4. Evitar duplicar operarios y proveedores</h4>
+<p>Al abrir <strong>Nuevo operario</strong> o <strong>Nuevo proveedor</strong>, si ya hay fichas, aparece «¿Buscas una ficha existente?». Este buscador es independiente del campo Nombre: selecciona una coincidencia para abrir y editar la ficha existente, sin crear otra.</p>
+<p>Si ya has cambiado datos en el formulario y vas a abrir otra ficha o volver al directorio, se pide confirmación antes de descartarlos. Cancelar esa confirmación conserva el borrador. Buscar no rellena ni sobrescribe silenciosamente los datos fiscales, teléfonos, contactos o empresas de otras fichas.</p>
+<h4>5. Nombres de responsables que son texto libre</h4>
+<p>Los campos de operario/responsable y elaboración/revisión de los módulos de agua, frío o mantenimiento programado que guardaban un <strong>nombre declarado como texto</strong> ofrecen sugerencias de operarios existentes a partir de tres caracteres. Puedes elegir una sugerencia o seguir escribiendo otro nombre. No se obliga a crear una ficha ni se convierte el texto histórico en un vínculo nuevo. Esta excepción se indica debajo del campo.</p>
+<h4>Datos y copias</h4>
+<p>Esta mejora no cambia el formato de la base de datos ni importa tus catálogos automáticamente. Se conservan códigos, IDs, firmas, planes, realizaciones, existencias, agua, temperaturas, gráficas y el historial de importaciones. El respaldo completo sigue siendo <strong>TXT general + copia de frío con imágenes + otros originales</strong>.</p>
+<p>Antes de cambiar de HTML, ruta o dirección, guarda las copias de la versión anterior. Si la versión nueva abre vacía porque utiliza otro almacenamiento, restaura primero tu TXT general y sus originales. No borres datos del navegador para actualizar. El historial y las identidades siguen siendo locales y declarados; la búsqueda no añade autenticación ni una auditoría inviolable.</p>
+
+  </section>
+
+  <section id="s19">
+<h3><span class="num">19</span>Fabricantes desde el catálogo de proveedores</h3>
+<p>En <strong>Maquinaria</strong> y <strong>Cámaras y neveras</strong>, cada equipo puede tener un <strong>Fabricante</strong> opcional. Se elige de las mismas fichas del catálogo <strong>Proveedores</strong>: no hay una segunda agenda de empresas ni se crean duplicados al buscar. Una empresa puede suministrar repuestos y fabricar equipos a la vez.</p>
+<h4>Elegir el fabricante</h4>
+<ol><li>Si la empresa todavía no existe, crea primero su ficha desde <strong>Proveedores</strong>, en el menú lateral. También puedes importar el catálogo de proveedores antes de asignarla.</li><li>Abre la ficha del equipo. En <strong>Fabricante</strong>, escribe tres caracteres del nombre, código o NIF, sin distinguir mayúsculas ni acentos, y selecciona una coincidencia. La flecha permite consultar la lista completa, también para nombres cortos.</li><li>Pulsa <strong>Guardar</strong>. Escribir una búsqueda no equivale a seleccionar una ficha: si queda pendiente, se exige elegir o cancelar con Esc. El botón × quita expresamente el vínculo; no borra la empresa.</li></ol>
+<p><strong>Marca y Modelo se conservan por separado.</strong> Elegir fabricante no los rellena ni sobrescribe. Tampoco se adivina la empresa a partir de una marca antigua. Las fichas anteriores sin fabricante siguen siendo válidas y muestran «Sin fabricante indicado».</p>
+<p>El fabricante de un equipo de frío puede ser distinto del de su máquina asociada. Si creas el equipo desde una máquina que ya tiene fabricante, se propone inicialmente el mismo, pero debes revisarlo antes de guardar. Cambiar la máquina asociada después no reasigna el fabricante de forma silenciosa.</p>
+<h4>Consultar y proteger los vínculos</h4>
+<p>El fabricante se muestra en la tarjeta de la máquina o del equipo de frío. Puedes pulsarlo para abrir la ficha de la empresa. Los buscadores de equipos también permiten localizar por datos de ese fabricante. En Proveedores se indica cuántos equipos lo utilizan, y su ficha enumera las máquinas y equipos de frío vinculados.</p>
+<p>No se permite eliminar una empresa que esté asignada como fabricante a una máquina o equipo de frío, aunque el equipo esté archivado. Quita o reasigna primero esos vínculos. Los repuestos siguen teniendo su propio <strong>Proveedor</strong>: elegir fabricante en un equipo no cambia los proveedores de sus repuestos, sus existencias, partes ni planes.</p>
+<h4>Histórico de temperaturas</h4>
+<p>Las nuevas lecturas y gráficas conservan una copia del fabricante declarado al registrarlas. Cambiar después el nombre de la empresa o el fabricante actual no reescribe esos datos históricos. Los informes distinguen el fabricante actual de la ficha del que se guardó al registrar una lectura o cargar una gráfica. Los registros antiguos no se completan retroactivamente con el fabricante de hoy.</p>
+<h4>TXT general y copia de frío con imágenes</h4>
+<ul><li>El <strong>TXT general</strong> incluye el ID del fabricante de cada máquina y los fabricantes de frío en sus datos JSON. Conserva también las fichas del catálogo Proveedores, por lo que mantiene los vínculos al restaurar.</li><li><strong>Combinar un TXT antiguo</strong> que no tenía estos campos conserva los fabricantes actuales de las fichas coincidentes. <strong>Reemplazar todo</strong> restaura únicamente lo que contiene la copia; puede quitar asignaciones hechas después. Revisa siempre la acción elegida.</li><li>La <strong>copia de frío con imágenes</strong> incorpora solamente las fichas de proveedores necesarias como fabricantes de los equipos y máquinas incluidos. Contiene sus datos de contacto: compártela con la misma precaución que la base general. No es una copia del resto del catálogo comercial.</li><li>Las copias nuevas de frío usan <strong>formato v2</strong> para proteger esos vínculos. Esta versión también restaura las copias v1 anteriores. Las aplicaciones antiguas no pueden restaurar una copia v2: utiliza GEMAO 1.6 o posterior.</li><li>Al restaurar frío, se incorporan los fabricantes que falten por ID sin sobrescribir proveedores existentes. Si una empresa parece coincidir por código, NIF o nombre pero tiene otro ID, se cancela para no duplicarla ni reasignarla automáticamente. Restaura primero el TXT general correspondiente o revisa las fichas.</li></ul>
+<p>No uses versiones anteriores para editar datos de esta entrega: pueden perder el campo Fabricante al guardar. Conserva el <strong>TXT general + copia de frío con imágenes + otros documentos originales</strong>, y comprueba una restauración antes de borrar datos del navegador.</p>
+<h4>Importación externa de equipos</h4>
+<p>El catálogo Equipos admite las columnas opcionales <strong>Código de fabricante (Proveedor)</strong> y <strong>Nombre del fabricante (Proveedor)</strong>. Deben identificar de forma exacta una sola ficha de Proveedores. Si se indican ambos, deben corresponder a la misma empresa. Una referencia desconocida o ambigua bloquea todo el lote; no crea una empresa ficticia.</p>
+<p>Importa primero los proveedores. Una celda vacía o un campo no asignado conserva el fabricante de una ficha existente. La columna <strong>Marca</strong> sigue siendo texto independiente; ya no se usa el encabezado «Fabricante» como alias automático de Marca. Revisa la correspondencia propuesta antes de confirmar. No se importan equipos de frío, lecturas ni gráficas mediante ese catálogo externo.</p>
+
+  </section>
+
+  <section id="s20">
+<h3><span class="num">20</span>Empresas compartidas, web y correo</h3>
+<p>El catálogo <strong>Proveedores</strong> es la agenda común de empresas. Una misma ficha puede utilizarse como proveedor de repuestos, fabricante de maquinaria o frío y empresa de uno o varios operarios. No hay que duplicarla ni marcar un único papel; los usos aparecen en la ficha y el listado.</p>
+<h4>Web y correo del proveedor</h4>
+<ol><li>Abre <strong>Proveedores → Ver ficha</strong> o crea una ficha nueva.</li><li>En <strong>Dirección web</strong>, escribe una URL HTTP/HTTPS, por ejemplo <code>https://www.empresa.es</code>. También admite <code>www.empresa.es</code> o <code>empresa.es</code>, que se guardan con HTTPS. No se admiten otros protocolos, usuario/contraseña, espacios ni caracteres de control.</li><li><strong>Abrir web</strong> abre la dirección en una pestaña o ventana del navegador. <strong>Enviar correo</strong> abre la aplicación o servicio de correo que tengas configurado con el destinatario; <strong>no envía mensajes automáticamente</strong>.</li><li>Guarda la ficha para conservar los cambios. Los enlaces junto al formulario usan la dirección que has escrito y <strong>no guardan</strong> la ficha. El listado lateral y el directorio de Inventario también muestran web y correo pulsables.</li></ol>
+<p>Para abrir correo necesitas un gestor o manejador de <code>mailto:</code> configurado en el dispositivo. Abrir una web requiere conexión. GEMAO no configura el navegador ni el correo, no comprueba que el sitio exista ni abre enlaces automáticamente al importar. Las direcciones antiguas no válidas se conservan como texto, sin enlace ejecutable, hasta que las corrijas.</p>
+<h4>Empresa del operario vinculada</h4>
+<ol><li>Crea primero la empresa en <strong>Proveedores</strong> si todavía no existe.</li><li>Abre <strong>Operarios → Ficha</strong>. En <strong>Empresa</strong>, escribe tres caracteres del nombre, código o NIF y <strong>selecciona una coincidencia</strong>. La flecha abre toda la lista; Esc cancela una búsqueda pendiente; × quita expresamente el vínculo.</li><li>Guarda el operario. El vínculo usa el ID de la empresa, no solo su nombre. Los operarios internos y externos pueden tener empresa o dejarla vacía. El perfil principal sigue utilizando los datos de Perfil.</li><li>En el listado de Operarios, pulsa la empresa para consultar su misma ficha. La ficha de Proveedores enumera los operarios vinculados, incluso los inactivos. No podrás eliminar una empresa mientras algún operario la tenga asignada; quita o reasigna primero ese vínculo.</li></ol>
+<p>Al seleccionar empresa se pueden rellenar <strong>nombre del operario desde Persona de contacto, correo y teléfono</strong>. Los campos siguen editables. Si se va a sustituir algún dato escrito, se muestra una propuesta y hay que confirmar; los datos ausentes en la empresa no borran los del operario. La copia solo afecta al formulario y se guarda al guardar el operario. No se ejecuta al abrir una ficha guardada, importar o restaurar. Consulta el capítulo 23 para aplicar o conservar los datos. Renombrar la empresa no cambia los IDs ni reescribe partes, firmas o históricos de agua/frío/mantenimiento.</p>
+<h4>Operarios antiguos y cambios de empresa</h4>
+<p>Los nombres de empresa que ya estaban escritos se conservan como <strong>texto anterior sin vincular</strong>. No se crean proveedores ni se enlazan por parecido o coincidencia de nombre. Elige la ficha correcta para sustituir ese texto por un vínculo. Sin selección, el texto anterior se conserva, salvo que marques expresamente <strong>Quitar este texto anterior</strong>. En una ficha ya vinculada, × y guardar la deja sin empresa; no recupera un texto antiguo oculto.</p>
+<h4>Copias e importación</h4>
+<ul><li>El <strong>TXT general</strong> añade <code>web</code> en PROVEEDORES y <code>empresaId</code> en OPERARIOS. Conserva también un nombre de empresa legible. Es la copia para trasladar la agenda completa y sus operarios.</li><li><strong>Combinar</strong> un TXT antiguo que no contiene esas columnas conserva la web y los vínculos de empresa actuales de las fichas coincidentes. Si la columna existe y está vacía, el vacío es explícito. <strong>Reemplazar</strong> restaura únicamente los datos presentes en la copia.</li><li>Un vínculo de operario a una empresa ausente o un ID duplicado bloquea la aplicación completa del lote; no se crean empresas ficticias ni se reasignan IDs.</li><li>El catálogo externo de <strong>Proveedores</strong> incorpora la columna opcional <strong>Dirección web</strong>. Una URL no permitida bloquea el lote antes de guardar; una celda vacía o una columna no asignada conserva la web existente. No se importan operarios con este asistente.</li><li>La copia de frío v2 conserva la web de los fabricantes incluidos, pero <strong>no copia los operarios ni las empresas ajenas a esos equipos</strong>. Sigue siendo necesario TXT general + copia de frío con imágenes + otros originales.</li></ul>
+<p>Haz copia antes de actualizar. No vuelvas a guardar estos datos con versiones anteriores a GEMAO 1.7: pueden descartar web o el vínculo de empresa. Si cambias de ruta, navegador u origen y la aplicación aparece vacía, restaura el TXT general; los datos no se trasladan solos.</p>
+
+  </section>
+
+  <section id="s21">
+<h3><span class="num">21</span>Entradas de compras y recepción de recambios</h3>
+<p><strong>Entradas de compras</strong> registra el material realmente recibido de una empresa del catálogo de <strong>Proveedores</strong>. Cada entrada admite varios recambios existentes y artículos nuevos, con cantidad, precio unitario e importe. No es un pedido, un programa contable ni una factura fiscal.</p>
+<h4>1. Preparar una recepción</h4>
+<ol><li>Haz una copia del TXT general antes de actualizar. Crea primero el proveedor si todavía no está en el catálogo común.</li><li>Abre <strong>Entradas de compras → Nueva entrada</strong>, o el botón <strong>Entrada de compras</strong> de Inventario.</li><li>Selecciona un <strong>proveedor existente</strong> buscando con tres caracteres de nombre, código o NIF. La flecha muestra la lista completa. Escribir no selecciona ni crea empresas.</li><li>Indica la <strong>fecha de recepción</strong> (no futura), el número de <strong>albarán / factura</strong> y, si lo deseas, notas. El número se conserva como texto, con sus ceros. Se bloquea otra entrada vigente del mismo proveedor con la misma referencia normalizada; no se comparan solo importes ni se buscan documentos externamente. Para recepciones parciales usa referencias diferenciadas y anota el documento común. Si omites el número, comprueba tú que no se haya registrado antes.</li></ol>
+<h4>2. Líneas de artículos</h4>
+<ul><li><strong>Añadir recambio existente:</strong> busca con tres caracteres de código, nombre, ubicación o proveedor y selecciona la ficha. El precio actual se propone como ayuda; revísalo y cámbialo para esta compra. Cambiar de recambio vuelve a proponer su precio.</li><li><strong>Crear artículo nuevo:</strong> escribe un código único y nombre; puedes indicar ubicación, stock mínimo y <strong>unidad base</strong>. La ficha no se crea todavía. Al confirmar se dará de alta con el proveedor de cabecera, precio inicial igual al de la compra y stock 0 más las unidades recibidas. Podrás completar después máquina, notas y demás datos en Inventario.</li><li>Introduce <strong>cantidades positivas en la unidad base</strong> del artículo. Se admiten coma o punto y hasta <strong>6 decimales</strong>, salvo <code>ud.</code>, que requiere enteros. No se admiten cantidades negativas o cero ni se convierten envases automáticamente. Agrupa un mismo recambio en una sola línea; para precios distintos de un mismo artículo utiliza entradas separadas y referencias diferenciadas.</li><li>Precio unitario neto en euros, <strong>cero o positivo</strong>, con coma o punto decimal, sin separadores de miles y hasta <strong>6 decimales</strong>. El importe de cada línea se redondea a céntimos, mitad hacia arriba; el total suma esos importes. No calcula IVA, portes ni descuentos globales. Indica directamente el precio unitario neto que quieres registrar.</li><li>Una entrada admite hasta <strong>100 líneas</strong>. Las fichas existentes no cambian de proveedor, máquina, mínimo ni precio: el proveedor de esta recepción puede ser otro. El precio comprado queda en el histórico y no recalcula partes ni valoraciones previas.</li></ul>
+<h4>3. Revisar y confirmar</h4>
+<ol><li>Pulsa <strong>Revisar entrada</strong>. Comprueba proveedor, referencias, cantidades, precios y saldo de cada artículo antes/después. Puedes volver a editar.</li><li>Marca que has revisado el material realmente recibido y pulsa <strong>Confirmar y sumar stock</strong>.</li><li>La confirmación guarda una entrada numerada <code>EN-año-número</code>, las altas nuevas, el stock y un movimiento <strong>Entrada compra</strong> por línea en una sola operación local. Si falla el almacenamiento, no se aplica nada. Repetir la misma confirmación no vuelve a sumar unidades.</li><li>Si otra operación cambia la base entre revisión y confirmación, se exige revisar de nuevo. No trabajes con dos pestañas o versiones sobre los mismos datos; no hay sincronización concurrente entre dispositivos.</li><li>Descarga un <strong>TXT general actualizado</strong>. Si tienes un archivo conectado se intenta escribir con el mecanismo habitual; comprueba el indicador. Un fallo de escritura en ese archivo no deshace una compra ya guardada correctamente en el navegador.</li></ol>
+<p><strong>Antes de confirmar no hay borradores guardados.</strong> Cerrar o cancelar descarta el formulario y no modifica el inventario ni crea fichas. El aviso se muestra en la entrada.</p>
+<h4>4. Consulta e historial</h4>
+<p>El listado admite búsqueda desde tres caracteres por entrada, albarán, proveedor y artículo, filtro de proveedor y estado, y páginas de 100 entradas. La ficha del proveedor muestra sus últimas entradas. <strong>Ver entrada</strong> conserva una copia de los nombres, códigos, precios y saldos del momento de recepción: renombrar una ficha no reescribe este histórico. <strong>Imprimir / PDF</strong> usa el diálogo de impresión del navegador. La compra registrada no se edita ni se borra.</p>
+<h4>5. Corregir una entrada errónea</h4>
+<ol><li>Abre la entrada y pulsa <strong>Anular entrada</strong>. Explica el motivo y confirma la retirada de las cantidades.</li><li>Se retiran del stock actual todas las unidades de esa entrada, con un movimiento <strong>Anulación compra</strong> por línea. Se conserva la entrada, sus líneas, movimientos originales y motivo; no se elimina la ficha de un artículo nuevo ni cambia su precio.</li><li>Si falta algún artículo o no hay stock suficiente para retirar sus unidades, <strong>se bloquea toda la anulación</strong>, sin cambios parciales ni stock negativo. Revisa los consumos reales; no inventes existencias para forzarla. Para deshacer todo un estado, conserva una copia y restaura conscientemente el TXT completo anterior.</li><li>Después de anular, registra correctamente una entrada nueva si procede. El número interno no se reutiliza. Esto no gestiona devoluciones parciales a proveedor, abonos ni rectificaciones fiscales.</li></ol>
+<p>No puedes eliminar un proveedor o un recambio que siga asociado a una entrada <strong>registrada</strong>. Las entradas anuladas conservan sus copias históricas aunque posteriormente se elimine la ficha. Los movimientos de compras se conservan aunque otros movimientos superen el límite habitual de los últimos 800.</p>
+<h4>6. Copias TXT e importaciones</h4>
+<ul><li>El <strong>TXT general</strong> contiene <code>[COMPRAS_ENTRADAS]</code> y <code>[COMPRAS_HISTORIAL]</code>, con cabeceras legibles y detalle JSON escapado. <code>[MOVIMIENTOS]</code> conserva los movimientos vinculados. No edites secciones sueltas ni uses esos bloques como catálogo externo.</li><li><strong>Reemplazar todo</strong> restaura existencias e histórico tal como están en la copia, sin volver a sumar las compras. Una copia antigua sin compras las elimina al reemplazar; la previsualización lo advierte. Haz una copia completa antes de restaurar.</li><li><strong>Combinar</strong> trabaja por ID y no vuelve a sumar entradas. Si el TXT no tiene compras, conserva las entradas actuales y el stock actual de los recambios utilizados en ellas. Los demás campos y artículos siguen las reglas generales de combinación.</li><li>Si ambas bases contienen compras, la copia entrante debe contener <strong>todas las entradas actuales sin conflictos</strong> y, en su caso, las adicionales. Así se utiliza su inventario absoluto sin sumar dos veces. Si faltan entradas actuales, cambia una entrada existente o entra un estado de anulación distinto, se cancela la combinación completa. Para volver a un estado anterior utiliza una restauración completa consciente, no mezcles trozos de históricos.</li><li>Una entrada duplicada, importes incoherentes, un proveedor/recambio vigente ausente o movimientos de compra incompletos bloquean la aplicación completa. Reimportar la misma copia no duplica entradas ni movimientos.</li><li>La <strong>Importación externa → Repuestos</strong> sigue siendo un catálogo: con stock autorizado aplica existencias <strong>absolutas</strong>, no registra compras. Para una recepción que se suma al stock, utiliza esta sección. No cambies ambas cosas para el mismo material.</li><li>Las copias de frío con imágenes son específicas de frío: <strong>no incluyen compras</strong>. El respaldo completo sigue siendo TXT general + copia de frío con imágenes + demás originales. La caché del programa no es una copia de datos.</li></ul>
+<p><strong>No guardes con versiones anteriores a GEMAO 1.8:</strong> no conocen las entradas ni sus protecciones y pueden descartarlas. Actualiza en una carpeta nueva y conserva los ZIP anteriores. El historial utiliza fecha y responsable declarados localmente; no es un registro inviolable ni una certificación de recepción.</p>
+
+  </section>
+
+  <section id="s22">
+<h3><span class="num">22</span>Códigos automáticos en todas las altas</h3>
+<p>Las nuevas fichas que usan un código propio de GEMAO reciben una propuesta automática con <strong>prefijo y al menos cuatro cifras</strong>. Se conservan los prefijos de cada módulo y se añade la serie de proveedores. Los códigos son independientes de los IDs internos que mantienen los vínculos.</p>
+<table><thead><tr><th>Alta</th><th>Ejemplo de primera propuesta</th></tr></thead><tbody><tr><td>Proveedores, fabricantes y empresas externas</td><td><code>PR-0001</code></td></tr><tr><td>Maquinaria, también en el asistente inicial</td><td><code>MQ-0001</code></td></tr><tr><td>Repuestos, también artículos nuevos desde compras</td><td><code>RP-0001</code></td></tr><tr><td>Cámaras, neveras y demás equipos de frío</td><td><code>FR-0001</code></td></tr><tr><td>Planes de mantenimiento periódico</td><td><code>MP-0001</code></td></tr><tr><td>Puntos de agua</td><td><code>AG-0001</code></td></tr><tr><td>Equipos, kits e instrumentos de agua</td><td><code>EQ-AG-0001</code></td></tr><tr><td>Incidencias de agua</td><td><code>INC-AG-0001</code></td></tr></tbody></table>
+<p>También se mantienen las series anuales automáticas: <code>OT-año-0001</code> para partes, <code>EN-año-0001</code> para entradas de compras, <code>MR-año-0001</code> para realizaciones programadas, <code>T-año-0001</code> para lecturas de frío y <code>AGUA-año-0001</code> para controles de agua. Cada año y cada tipo tienen su serie independiente. Las rectificaciones y anulaciones conservan los códigos originales y sus vínculos; un nuevo registro recibe su propio código.</p>
+<h4>Cómo se elige el siguiente</h4>
+<ul><li>Se busca el número más alto de <strong>esa misma serie</strong> entre las fichas o registros presentes, incluidos archivados y anulados, y se propone el siguiente. Si existe <code>FR-0012</code>, la nueva propuesta será <code>FR-0013</code>.</li><li>Se reconocen mayúsculas/minúsculas y variantes antiguas sin el último guion: <code>PR0002</code> se tiene en cuenta para la serie <code>PR-</code>. No se cambia el código antiguo. Una numeración importada grande continúa con más de cuatro cifras: <code>PR500022</code> da paso a <code>PR-500023</code>.</li><li>No se mezclan prefijos distintos ni se interpreta cualquier número final como perteneciente a la serie. Un equipo importado <code>EQ0168</code> conserva ese código y no obliga a empezar Maquinaria en <code>MQ-0169</code>. Una referencia comercial de recambio no se sustituye por <code>RP-...</code>.</li><li>En los formularios de fichas el código sigue siendo <strong>editable</strong>. <strong>Siguiente libre</strong> vuelve a proponer uno, sin guardar. Si dejas vacío el código de una ficha nueva, se vuelve a proponer al salir del campo o al guardar. Editar una ficha existente no le asigna otro código automáticamente.</li><li>En una compra con varios artículos nuevos se tienen en cuenta también los códigos de las otras líneas del formulario, para no proponer el mismo. Las fichas y sus códigos solo se guardan al confirmar la recepción.</li><li>Abrir, buscar, volver a proponer o cancelar no guarda fichas ni reserva números. Un guardado fallido tampoco consume un contador. El cálculo usa los datos que permanecen en la base: si se elimina la ficha con el número más alto y ya no queda en ese catálogo, ese número puede volver a proponerse. No es un registro de numeración fiscal ni un contador irrevocable.</li></ul>
+<h4>Importaciones, copias y seguridad</h4>
+<p><strong>No se renumera nada al actualizar o importar.</strong> Los catálogos conservan sus códigos y los IDs/vínculos actuales. La importación externa sigue necesitando la columna de código en equipos y repuestos; no se generan códigos silenciosamente para filas incompletas. Los proveedores siguen sus modos de identificación por código, nombre o NIF. Los códigos opcionales antiguos vacíos no se rellenan en bloque.</p>
+<p>El TXT general y la copia de frío guardan los códigos ya asignados; al restaurar, las siguientes propuestas se calculan con esos datos. No hay una tabla externa de contadores que trasladar. Las duplicidades se comprueban al guardar. No trabajes simultáneamente en dos pestañas, navegadores o versiones: no hay reserva compartida ni sincronización concurrente.</p>
+<p>No se generan automáticamente referencias de fabricante, números de serie, albaranes, facturas, certificados, lotes ni nombres de archivo: son datos externos que debe indicar el usuario. Los operarios y documentos sin campo de código propio conservan su sistema de identificación interno; no se les añade una numeración visible nueva.</p>
+
+  </section>
+
+  <section id="s23">
+<h3><span class="num">23</span>Operarios: rellenar datos desde la empresa</h3>
+<p>Al seleccionar una empresa en la ficha de un operario, GEMAO propone sus datos de contacto. Los campos del operario siguen siendo <strong>editables</strong>. Es una ayuda para rellenar el formulario, no una sincronización permanente ni un envío de datos.</p>
+<table><thead><tr><th>Dato del operario</th><th>Se obtiene de Proveedores</th></tr></thead><tbody><tr><td>Nombre completo</td><td><strong>Persona de contacto</strong>, no el nombre o razón social de la empresa</td></tr><tr><td>Email</td><td>Email de la ficha de empresa</td></tr><tr><td>Teléfono</td><td>Teléfono de la ficha de empresa</td></tr></tbody></table>
+<h4>Seleccionar y revisar</h4>
+<ol><li>Abre <strong>Operarios → Nuevo operario</strong> o una ficha existente. En <strong>Empresa</strong>, escribe tres caracteres del nombre, código o NIF y selecciona una coincidencia. Escribir sin seleccionar no copia datos. También puedes desplegar toda la lista.</li><li>Si los campos que se van a completar están vacíos, se rellenan directamente con los datos disponibles de la empresa. Puedes cambiarlos después.</li><li>Si hay algún dato escrito distinto del propuesto, aparece una comparación <strong>Actual / Propuesta de la empresa</strong>. No se sustituye nada hasta que elijas <strong>Aplicar datos de la empresa</strong>. La confirmación aplica todos los cambios mostrados, incluidos los campos vacíos que se completarían.</li><li><strong>Conservar datos del operario</strong> mantiene lo que haya escrito en ese momento. <strong>La empresa seleccionada se mantiene</strong>: rechazar la copia no cancela el vínculo. Antes de guardar hay que resolver una propuesta pendiente.</li><li>Revisa o edita nombre, correo y teléfono y pulsa <strong>Guardar cambios / Añadir operario</strong>. Rellenar o confirmar la copia no guarda por sí solo. Cerrar sin guardar descarta los cambios del formulario.</li></ol>
+<h4>Si falta información o cambias de empresa</h4>
+<ul><li>Un dato vacío en la empresa <strong>no borra</strong> un dato del operario. Si falta Persona de contacto, introduce el nombre a mano: no se utiliza la razón social como sustituto.</li><li>Un correo de empresa antiguo no válido no se copia. Los datos con caracteres de control o que excedan el tamaño del campo se avisan y se dejan para completar manualmente, sin recortarlos silenciosamente.</li><li>Si cambias a otra empresa, se prepara una propuesta con sus datos actuales y se vuelve a pedir confirmación antes de sustituir datos escritos. Quitar la empresa descarta cualquier propuesta pendiente, pero <strong>no borra nombre, correo o teléfono</strong>.</li><li>Al abrir una ficha ya guardada no se rellenan ni cambian sus datos automáticamente. Usa <strong>Rellenar desde empresa</strong> para recuperar una propuesta de la empresa que ya está seleccionada, también si conservaste antes los datos del operario.</li><li>Si la ficha de empresa o los campos del operario cambian mientras estás revisando la propuesta, se muestra una comparación actualizada y hay que volver a confirmar; no se aplica una propuesta obsoleta.</li></ul>
+<h4>Datos personales, copias y límites</h4>
+<p>El correo o teléfono del catálogo pueden ser generales de la empresa, no de esa persona: <strong>compruébalos y edítalos</strong> antes de guardar. No se copian automáticamente el cargo, notas, color o tipo de operario. No se reactiva un operario inactivo, no se cambia su ID y no se reescriben partes ni firmas. La ficha de empresa no se modifica al editar el operario.</p>
+<p>Las actualizaciones o importaciones posteriores de Proveedores <strong>no actualizan en bloque</strong> los operarios vinculados. Tampoco se ejecuta el autorrelleno al restaurar el TXT. Se conservan los datos personales que hay en la copia; el nombre de empresa vinculada sigue mostrándose por su ID.</p>
+<p>El <strong>TXT general</strong> conserva los datos guardados de cada operario y su <code>empresaId</code>, como antes. No incorpora propuestas pendientes. El perfil principal se sigue editando en <strong>Perfil</strong>; este autorrelleno corresponde a las fichas de Operarios internos y externos. Las reglas de nombres duplicados, correo válido, búsqueda con tres caracteres y protección de empresas vinculadas se mantienen.</p>
+
+  </section>
+
+  <section id="s24">
+    <h3><span class="num">24</span>Artículos previstos en los planes periódicos</h3>
+    <p class="kicker">Prepara los materiales de una actuación periódica sin descontar existencias por adelantado.</p>
+    <p>En <strong>Nuevo plan periódico</strong> o <strong>Editar plan</strong>, abre <strong>Artículos y productos previstos</strong> y pulsa <strong>Añadir artículo del inventario</strong>. Puedes seleccionar grasas, aceites, filtros u otros recambios, incluso si todavía no están asociados a la máquina.</p>
+    <ol>
+      <li>Busca la referencia por código o nombre con al menos 3 caracteres, o abre la lista completa con la flecha.</li>
+      <li>Indica, si procede, la <strong>cantidad prevista por actuación</strong>, una <strong>unidad orientativa</strong> (ud., l, ml, kg o g) y las instrucciones de uso.</li>
+      <li>Añade más referencias y guarda el plan. Al modificar uno existente se solicita el motivo del cambio.</li>
+    </ol>
+    <p>No repitas la misma referencia: agrupa su cantidad e instrucciones en una sola línea. Las cantidades admiten coma o punto decimal hasta 6 decimales. Si no necesitas materiales, deja el apartado vacío.</p>
+    <div class="callout warn"><strong>Es una previsión, no un consumo.</strong> Guardar el plan, registrar su realización o anularla no reserva ni descuenta stock. La unidad prevista es orientativa y no convierte las unidades del inventario. El consumo real se registra en el parte de trabajo y no se traslada automáticamente.</div>
+    <h4>Consulta e histórico</h4>
+    <ul>
+      <li>Los productos aparecen en los listados y detalles del plan y de sus realizaciones, en el informe por equipo y en los CSV de planes, agenda y registros.</li>
+      <li>Cada realización conserva la lista prevista vigente al registrarla. Si procede de un parte, utiliza la copia de origen de ese parte. Cambiar el plan o renombrar un recambio no reescribe esos históricos.</li>
+      <li>Antes de eliminar un recambio utilizado por un plan, quítalo o sustitúyelo, incluso si el plan está pausado. Los registros anteriores conservan su copia.</li>
+    </ul>
+    <h4>Copias</h4>
+    <p>El <strong>TXT general</strong> conserva las listas dentro de planes, registros e historial. Al combinar un plan desde una copia sin este apartado se conserva la lista actual; una lista explícitamente vacía sí puede reemplazarla según la fecha de actualización. La restauración completa reproduce la copia elegida. El CSV del catálogo externo de planes no incorpora estos vínculos: usa el TXT general para trasladar la base completa.</p>
+  </section>
+
+  <section id="s25">
+    <h3><span class="num">25</span>Del plan periódico al parte de trabajo</h3>
+    <p class="kicker">Prepara un preventivo desde una fecha prevista, revisa el consumo real y registra después la realización.</p>
+    <h4>1. Crear el parte desde el plan</h4>
+    <p>En <strong>Mantenimiento programado</strong>, en la agenda o en el detalle del plan, pulsa <strong>Crear parte</strong> junto a la fecha prevista. También está disponible desde el detalle del día en el calendario. Se abre un <strong>preventivo pendiente</strong> con la máquina y las tareas como propuesta editable; todavía no se guarda y puedes cancelar.</p>
+    <ul>
+      <li>La <strong>fecha prevista</strong> se conserva como origen. La fecha del trabajo es independiente y debe revisarse al finalizar.</li>
+      <li>La descripción y las tareas copiadas son una propuesta: describe lo que realmente se ha realizado.</li>
+      <li>Los materiales se muestran como <strong>instrucciones y materiales previstos</strong>, separados de los consumos. <strong>Localizar en consumo real</strong> encuentra la referencia, pero no rellena cantidades ni mueve stock.</li>
+    </ul>
+    <h4>2. Registrar el consumo real</h4>
+    <p>Confirma únicamente las cantidades realmente usadas, en la unidad base de cada artículo. Se admiten hasta 6 decimales salvo <code>ud.</code>, que exige enteros. No se convierten envases, litros o kilogramos automáticamente. Guardar de nuevo un parte con los mismos consumos no genera otra salida; al cambiar las cantidades solo se aplica la diferencia.</p>
+    <div class="callout info"><strong>Un solo parte por plan y fecha.</strong> Volver a pulsar <strong>Crear parte</strong> abre el existente. No se duplica un parte de plan con el botón general Duplicar: utiliza otra fecha programada.</div>
+    <h4>3. Finalizar y registrar la realización</h4>
+    <p>Al guardar como <strong>Finalizado</strong> o <strong>Cerrado</strong> se abre la realización del plan para revisarla y guardarla. Si cancelas esa segunda pantalla, el parte sigue guardado pero la fecha del plan permanece pendiente; retómala desde <strong>Revisar realización del plan</strong> en el detalle del parte. Registrar, anular o rectificar una realización <strong>no vuelve a mover stock</strong>: el consumo real pertenece al parte.</p>
+    <p>Para finalizar o registrar una realización no pueden quedar comprobaciones por tarea pendientes (capítulo 26).</p>
+    <h4>4. Protecciones e histórico</h4>
+    <ul>
+      <li>La máquina y el tipo preventivo del parte quedan vinculados a su origen. Los cambios rápidos de estado y los del tablero abren el formulario para revisar los datos.</li>
+      <li>Mientras existan partes preparados se protege el equipo y la periodicidad. No se admiten pausas o fechas finales que dejen esas fechas fuera del plan.</li>
+      <li>Puedes eliminar un parte sin realizaciones para liberar su fecha y devolver sus consumos. Un parte con realizaciones, incluso anuladas, se conserva.</li>
+      <li>El parte guarda una copia del plan utilizado, aunque el plan cambie después. La impresión distingue las instrucciones y materiales previstos del trabajo y consumo registrados.</li>
+      <li>Un equipo de frío necesita una máquina asociada para crear un parte; una reasignación posterior del equipo no altera la máquina histórica de un parte ya preparado.</li>
+    </ul>
+    <h4>5. Copias y actualización</h4>
+    <p>El TXT general añade la columna <code>scheduledOrigin</code> a <code>[PARTES]</code>, con el vínculo, la fecha prevista y la copia del plan. Al combinar una copia antigua sin esa columna se conserva el origen actual; un conflicto explícito se rechaza. No guardes con una edición anterior a esta función. Sigue siendo una edición local: no añade usuarios ni sincronización entre puestos.</p>
+  </section>
+
+  <section id="s26">
+    <h3><span class="num">26</span>Unidades, comprobaciones y copias guiadas</h3>
+    <p class="kicker">Tres protecciones para que el inventario, las tareas y las copias reflejen lo que realmente ha ocurrido.</p>
+    <h4>1. Unidades de inventario</h4>
+    <p>Cada artículo tiene una <strong>unidad base</strong>: <code>ud.</code>, <code>l</code>, <code>ml</code>, <code>kg</code>, <code>g</code> o <code>m</code>. Stock, mínimo, precio, consumo y compra se expresan en ella. Se admiten coma o punto y hasta <strong>6 decimales</strong>, excepto <code>ud.</code>, que requiere enteros.</p>
+    <ul>
+      <li>Las fichas anteriores sin unidad siguen en <code>ud.</code> y no se reinterpretan ni convierten sus históricos.</li>
+      <li>Una referencia con existencias, movimientos, consumos o compras queda protegida: no puede cambiar de unidad. Crea otra referencia si necesitas pasar a litros o kilogramos.</li>
+      <li>Los controles de stock de un artículo no contado por unidades abren un ajuste con <strong>saldo final y motivo</strong>; no son una entrada que se suma.</li>
+      <li>Los partes descuentan solo las diferencias de consumo. Repetir un guardado sin cambios no genera otro movimiento.</li>
+    </ul>
+    <div class="callout warn"><strong>Sin conversión automática.</strong> Una garrafa de 20 litros se registra como <code>20 l</code> con el precio por litro. Si el artículo se gestiona por garrafas, permanece en <code>ud.</code> y sus consumos se registran en esa unidad.</div>
+    <h4>2. Comprobaciones por tarea</h4>
+    <p>En <strong>Nuevo plan periódico → Comprobaciones por tarea</strong> puedes añadir hasta 100 comprobaciones, con una lectura solicitada si procede (por ejemplo, <strong>Presión (bar)</strong> o <strong>Temperatura (°C)</strong>). Cada parte creado desde el plan conserva su propia copia.</p>
+    <table>
+      <tbody>
+        <tr><td>Pendiente</td><td>Se admite mientras el parte esté abierto.</td></tr>
+        <tr><td>Realizada</td><td>Si solicita lectura, debes introducirla.</td></tr>
+        <tr><td>No realizada</td><td>Requiere motivo. Al registrar la realización del plan se exige resultado con incidencia y seguimiento.</td></tr>
+        <tr><td>No aplica</td><td>Requiere explicación.</td></tr>
+      </tbody>
+    </table>
+    <p>No puede quedar ninguna comprobación pendiente para finalizar un parte o registrar una realización. El texto de una lectura se conserva tal como se declara: no evalúa automáticamente límites o tolerancias. Este apartado es independiente del checklist de seguridad LOTO.</p>
+    <p>Las realizaciones independientes usan las comprobaciones del plan vigente; las que proceden de un parte usan su copia de origen. Los resultados quedan en el detalle, la impresión, los informes, los CSV y las copias. Modificar después el plan o el parte no reescribe una realización histórica.</p>
+    <h4>3. Copias y recuperación guiadas</h4>
+    <p>En <strong>Base de datos → Copias y recuperación guiadas</strong> dispones de una <strong>copia portátil con adjuntos</strong> y de <strong>Comprobar / restaurar</strong>.</p>
+    <ul>
+      <li><strong>Preparar copia:</strong> incluye los datos, firmas y archivos accesibles del índice documental. Un documento compartido se copia una sola vez. Antes de descargar enumera los adjuntos ausentes.</li>
+      <li><strong>Límite:</strong> 80 MB de adjuntos. Por encima de ese volumen, conserva el TXT general y una copia manual de <code>GEMAO_documentos</code>, además de los originales que solo estén en el navegador.</li>
+      <li><strong>Comprobar / restaurar:</strong> acepta la copia portátil JSON o un TXT general. Valida y muestra recuentos y adjuntos ausentes. Puedes cerrar sin restaurar: comprobar no modifica los datos.</li>
+      <li><strong>Restaurar reemplaza la base local</strong>; no combina ni suma existencias. Recupera los adjuntos incluidos, pero los ausentes necesitan sus originales. Desconecta el TXT y la carpeta documental para evitar sobrescrituras; reconéctalos después de comprobar la restauración.</li>
+      <li>La copia lleva una suma <strong>SHA-256</strong> para detectar alteraciones accidentales. No es firma digital, acreditación de autoría ni cifrado: protege el archivo si contiene datos personales.</li>
+      <li>El panel recuerda la última copia generada o el último TXT escrito automáticamente y avisa si no consta una copia en siete días. <strong>«Descarga solicitada» no demuestra que el archivo esté guardado en disco</strong>: verifícalo.</li>
+    </ul>
+    <div class="callout info"><strong>Alcance.</strong> El navegador cerrado no ejecuta copias programadas. La copia portátil no incluye archivos ajenos al índice, permisos de carpetas ni preferencias del navegador. Las copias TXT diarias siguen sin incluir adjuntos.</div>
+  </section>
+
+  <div class="foot">
+    <span><strong>GEMAO.</strong> Gestión de Mantenimiento por Ordenador · HTML, CSS y JavaScript nativos</span>
+    <span>Manual v1.10 · 26 capítulos · sin servidor · sin cuentas · sin telemetría</span>
+  </div>
+</div>
+<a class="toplink" href="#" title="Volver arriba" aria-label="Volver arriba">↑</a>
+</body>
+</html>
