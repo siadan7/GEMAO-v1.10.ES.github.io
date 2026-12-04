@@ -86,7 +86,8 @@
     const bearer = await token();
     const headers = {'Authorization':`Bearer ${bearer}`,...(options.headers || {})};
     if (options.argHeader) headers['Dropbox-API-Arg'] = JSON.stringify(options.argHeader);
-    if (!options.rawBody && options.body !== undefined) headers['Content-Type'] = 'application/json';
+    // Dropbox API endpoints require JSON Content-Type even when the request body is the default args object.
+    if (!options.rawBody) headers['Content-Type'] = 'application/json';
     const response = await fetch(`https://api.dropboxapi.com/2/${path}`, {method:options.method || 'POST',headers,body:options.body !== undefined ? options.body : JSON.stringify(args)});
     if (!response.ok) {
       const message = await response.text().catch(()=>'');
