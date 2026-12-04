@@ -5957,7 +5957,7 @@ let startupLinksDismissed = false;
 function renderStartupLinks() {
   const banner = document.getElementById('startupLinks');
   if (!banner || !startupLinksReady) return;
-  banner.hidden = startupLinksDismissed || Boolean(ui.handle && folderHandle);
+  banner.hidden = startupLinksDismissed; // Mantener visible la conexión Dropbox aunque exista una carpeta local.
   if (banner.hidden) return;
   $('#startupTxtRow').hidden = Boolean(ui.handle);
   $('#startupFolderRow').hidden = Boolean(folderHandle);
