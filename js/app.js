@@ -5596,7 +5596,81 @@ async function bkDropboxExploreDocuments(){
   lines.push('Las coincidencias se basan en ruta y nombre; las ambiguas requieren revisión manual.');
   return {report:lines.join('\n'),files,folders,total,docs,matched,ambiguous,unmatchedDocs,unmatchedFiles};
 }
-function bkRestoreModal(){const f=pmShell('bkRestoreForm','Comprobar o restaurar una copia','La revisión no modifica los datos.',`<div class="field"><label>Archivo de copia portátil JSON o TXT general<input class="input" type="file" name="backup" accept=".json,.txt,application/json,text/plain"></label></div><div class="pm-inline-actions"><button class="btn btn-ghost" type="button" id="bkDropboxRead">Leer GEMAO_mantenimiento.txt desde Dropbox</button><button class="btn btn-ghost" type="button" id="bkDropboxExplore">Explorar GEMAO_documentos</button></div><pre id="bkDropboxStatus" class="hint" role="status" aria-live="polite" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre><p class="hint">Se comprobará el contenido antes de mostrar la restauración. SHA-256 detecta cambios accidentales; no demuestra autoría ni cifra los datos.</p>`,'Comprobar archivo');const cloud=f.querySelector('#bkDropboxRead'),explore=f.querySelector('#bkDropboxExplore'),status=f.querySelector('#bkDropboxStatus');cloud.addEventListener('click',async()=>{cloud.disabled=true;status.textContent='Buscando y leyendo el archivo en Dropbox…';try{const result=await bkDropboxRead();status.textContent=result.kind==='full'?'Copia completa comprobada. Revisa la ventana de resumen antes de decidir.':'Archivo parcial de mantenimiento revisado. No se ha restaurado nada.';}catch(error){status.textContent=error.message;}finally{cloud.disabled=false;}});explore.addEventListener('click',async()=>{explore.disabled=true;status.textContent='Explorando carpetas y nombres de archivo. Solo se leerán metadatos…';try{const result=await bkDropboxExploreDocuments();status.textContent=result.report;}catch(error){status.textContent='NO SE HA COMPLETADO LA EXPLORACIÓN\n'+error.message+'\nNo se han descargado ni modificado archivos.';}finally{explore.disabled=false;}});f.onsubmit=async e=>{e.preventDefault();const file=f.elements.backup.files[0];if(!file)return pmError('Selecciona una copia.');if(file.size>150*1024*1024)return pmError('Máximo 150 MB.');const button=f.querySelector('[type=submit]');button.disabled=true;try{const p=await bkInspect(await file.text());if(f.isConnected)bkReview(p,file.name);}catch(error){pmError(error.message)}finally{button.disabled=false}};}
+async function bkDropboxRecoverDocuments(statusNode,button){
+  const api=window.GEMAODropbox;
+  if(!api||!api.connected)throw Error('Dropbox no está conectado en este navegador.');
+  const inventory=await bkDropboxExploreDocuments();
+  if(inventory.matched.length!==198||inventory.ambiguous.length!==0||inventory.unmatchedDocs.length!==1){
+    throw Error('El cotejo ya no coincide con el inventario autorizado (198 coincidencias únicas, 0 ambiguas y 1 ausente). No se ha descargado ningún documento. Ejecuta de nuevo el inventario y revisa el resultado.');
+  }
+  const missing=inventory.unmatchedDocs[0];
+  const missingText=[missing.nombre,missing.ruta].join(' ').toUpperCase();
+  if(!missingText.includes('MAQ_PRALINETS_1')||!missingText.includes('EQ1027')){
+    throw Error('El único registro ausente no coincide con MAQ_PRALINETS_1.V6 de EQ1027. Se detiene la recuperación sin descargar archivos.');
+  }
+  const keyFor=id=>'__gemao_dropbox_stage__'+id;
+  let pendingBytes=0;
+  for(const item of inventory.matched){
+    const staged=await idbGet(keyFor(item.doc.id)).catch(()=>null);
+    if(!(staged&&staged.path===item.file.path&&Number(staged.size)===Number(item.file.size)&&staged.blob instanceof Blob&&staged.blob.size===Number(item.file.size)))pendingBytes+=Number(item.file.size)||0;
+  }
+  if(navigator.storage?.estimate&&pendingBytes){
+    const estimate=await navigator.storage.estimate();
+    const free=Number(estimate.quota||0)-Number(estimate.usage||0);
+    if(free&&free<pendingBytes*1.12)throw Error('Espacio insuficiente en el navegador para preparar la recuperación con margen de seguridad. Faltan aproximadamente '+Math.ceil(pendingBytes/1048576)+' MB; disponibles '+Math.floor(free/1048576)+' MB. No se ha iniciado ninguna descarga nueva.');
+  }
+  let downloaded=0,alreadyStaged=0,integrated=0,preserved=0,unmatchedLocal=0,bytes=0,errors=[];
+  const localDocs=new Map((state.documents||[]).map(d=>[d.id,d]));
+  for(let i=0;i<inventory.matched.length;i++){
+    const item=inventory.matched[i],doc=item.doc,file=item.file,key=keyFor(doc.id);
+    statusNode.textContent='Recuperando '+(i+1)+' / '+inventory.matched.length+'\n'+file.path+'\nDescargados: '+downloaded+' · ya preparados: '+alreadyStaged+' · integrados: '+integrated;
+    let staged=await idbGet(key).catch(()=>null);
+    if(staged&&staged.path===file.path&&Number(staged.size)===Number(file.size)&&staged.blob instanceof Blob&&staged.blob.size===Number(file.size)){
+      alreadyStaged++;
+    }else{
+      const result=await api.download(file.path);
+      const expected=Number(result.metadata?.size??file.size);
+      if(!(result.blob instanceof Blob)||result.blob.size!==Number(file.size)||result.blob.size!==expected){
+        errors.push(file.path+' · tamaño no coincide (esperado '+file.size+', descargado '+(result.blob?.size??'desconocido')+').');
+        continue;
+      }
+      const digest=await ctHash(result.blob);
+      staged={docId:doc.id,docName:doc.nombre,path:file.path,size:result.blob.size,type:result.blob.type||result.metadata?.mime_type||'',sha256:digest,blob:result.blob,verifiedAt:now()};
+      await idbSet(key,staged);
+      downloaded++;
+    }
+    bytes+=Number(staged.size)||0;
+    const local=localDocs.get(doc.id);
+    if(!local||String(local.nombre||'').trim().toLowerCase()!==String(doc.nombre||'').trim().toLowerCase()){
+      unmatchedLocal++;
+      continue;
+    }
+    const existing=await readDocumentBlob(local);
+    if(existing){preserved++;continue;}
+    await idbSet(doc.id,staged.blob);
+    await idbDel(key);
+    integrated++;
+  }
+  const lines=[
+    'RECUPERACIÓN DE DOCUMENTOS DESDE DROPBOX',
+    'Coincidencias autorizadas: '+inventory.matched.length,
+    'Archivos descargados en esta ejecución: '+downloaded,
+    'Archivos que ya estaban preparados: '+alreadyStaged,
+    'Adjuntos integrados en GEMAO: '+integrated,
+    'Adjuntos locales existentes conservados sin sobrescribir: '+preserved,
+    'Documentos sin ficha local idéntica (quedan preparados): '+unmatchedLocal,
+    'Tamaño comprobado/preparado: '+bytes.toLocaleString(LOCALE)+' bytes',
+    'Registro ausente conservado: '+missing.nombre+' · '+missing.ruta,
+    'Archivos extra no descargados: '+inventory.unmatchedFiles.length,
+    'SHA-256 local calculado para cada descarga; tamaño contrastado con Dropbox.'
+  ];
+  if(errors.length)lines.push('','DESCARGAS CON ERROR',...errors);
+  lines.push('','No se ha escrito, subido, movido, renombrado ni eliminado nada en Dropbox. Los adjuntos locales que ya existían no se han sobrescrito.');
+  statusNode.textContent=lines.join('\n');
+  if(integrated&&typeof renderDocs==='function')renderDocs();
+  return {downloaded,alreadyStaged,integrated,preserved,unmatchedLocal,errors,report:lines.join('\n')};
+}
+function bkRestoreModal(){const f=pmShell('bkRestoreForm','Comprobar o restaurar una copia','La revisión no modifica los datos.',`<div class="field"><label>Archivo de copia portátil JSON o TXT general<input class="input" type="file" name="backup" accept=".json,.txt,application/json,text/plain"></label></div><div class="pm-inline-actions"><button class="btn btn-ghost" type="button" id="bkDropboxRead">Leer GEMAO_mantenimiento.txt desde Dropbox</button><button class="btn btn-ghost" type="button" id="bkDropboxExplore">Explorar GEMAO_documentos</button><button class="btn btn-lime" type="button" id="bkDropboxRecover">Recuperar 198 documentos</button></div><pre id="bkDropboxStatus" class="hint" role="status" aria-live="polite" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre><p class="hint">Se comprobará el contenido antes de mostrar la restauración. SHA-256 detecta cambios accidentales; no demuestra autoría ni cifra los datos.</p>`,'Comprobar archivo');const cloud=f.querySelector('#bkDropboxRead'),explore=f.querySelector('#bkDropboxExplore'),recover=f.querySelector('#bkDropboxRecover'),status=f.querySelector('#bkDropboxStatus');recover.addEventListener('click',async()=>{recover.disabled=true;explore.disabled=true;cloud.disabled=true;status.textContent='Comprobando de nuevo las 198 coincidencias y preparando la recuperación. Dropbox solo se leerá…';try{await bkDropboxRecoverDocuments(status,recover);}catch(error){status.textContent='RECUPERACIÓN DETENIDA\n'+error.message+'\nNo se han modificado archivos de Dropbox.';}finally{recover.disabled=false;explore.disabled=false;cloud.disabled=false;}});cloud.addEventListener('click',async()=>{cloud.disabled=true;status.textContent='Buscando y leyendo el archivo en Dropbox…';try{const result=await bkDropboxRead();status.textContent=result.kind==='full'?'Copia completa comprobada. Revisa la ventana de resumen antes de decidir.':'Archivo parcial de mantenimiento revisado. No se ha restaurado nada.';}catch(error){status.textContent=error.message;}finally{cloud.disabled=false;}});explore.addEventListener('click',async()=>{explore.disabled=true;status.textContent='Explorando carpetas y nombres de archivo. Solo se leerán metadatos…';try{const result=await bkDropboxExploreDocuments();status.textContent=result.report;}catch(error){status.textContent='NO SE HA COMPLETADO LA EXPLORACIÓN\n'+error.message+'\nNo se han descargado ni modificado archivos.';}finally{explore.disabled=false;}});f.onsubmit=async e=>{e.preventDefault();const file=f.elements.backup.files[0];if(!file)return pmError('Selecciona una copia.');if(file.size>150*1024*1024)return pmError('Máximo 150 MB.');const button=f.querySelector('[type=submit]');button.disabled=true;try{const p=await bkInspect(await file.text());if(f.isConnected)bkReview(p,file.name);}catch(error){pmError(error.message)}finally{button.disabled=false}};}
 function bkReview(p,name){const db=p.db;const f=pmShell('bkReviewForm','Copia comprobada · revisar restauración',name,`<p><strong>${esc(p.type)}</strong></p><p>${db.machines.length} máquinas · ${db.spares.length} artículos · ${db.parts.length} partes · ${db.scheduled.plans.length} planes · ${db.scheduled.records.length} realizaciones.</p><p>${p.blobs.size} adjuntos incluidos · <strong>${p.missing.length} ausentes</strong>.</p>${p.missing.length?'<details><summary>Ver archivos no incluidos</summary><ul>'+p.missing.map(m=>'<li>'+esc(m.name)+'</li>').join('')+'</ul></details>':''}<div class="pm-notice warn">Restaurar REEMPLAZA los datos locales. No combina ni suma existencias. Los archivos del PC no se modifican. Los adjuntos incluidos se recuperan en este navegador; los ausentes deberán recuperarse de sus originales. Se desconectan el TXT y la carpeta para no sobrescribirlos.</div><label class="wa-check"><input type="checkbox" name="saved">He guardado una copia externa de los datos y documentos actuales.</label><label class="wa-check"><input type="checkbox" name="replace">Entiendo que se reemplazan los datos locales${p.missing.length?' y que faltan adjuntos':''}.</label><p class="hint">Puedes cerrar ahora: comprobar la copia no obliga a restaurarla. Tras restaurar, revisa los datos y adjuntos antes de reconectar archivos o borrar copias.</p>`,'Restaurar esta copia');let busy=false;f.onsubmit=async e=>{e.preventDefault();if(busy)return;if(!f.elements.saved.checked||!f.elements.replace.checked)return pmError('Confirma las dos advertencias antes de reemplazar datos.');busy=true;f.querySelector('[type=submit]').disabled=true;try{await bkRestore(p);closeModal();switchView('database');toast('Copia restaurada','Comprueba los datos y adjuntos antes de reconectar el TXT y la carpeta.','ok');}catch(error){pmError(error.message)}finally{busy=false;if(f.isConnected)f.querySelector('[type=submit]').disabled=false}};}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;e.preventDefault();if(b.dataset.bk==='export')bkExportModal();else bkRestoreModal();});
 
