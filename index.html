@@ -183,7 +183,7 @@
         <div class="startup-links-head"><div><h2 id="startupLinksTitle">Conexiones de GEMAO</h2><p>Conecta el archivo y la carpeta para guardar también en el PC. Puedes seguir trabajando en el navegador.</p></div><button type="button" class="btn btn-ghost btn-xs" id="startupLater">Ahora no</button></div>
         <div class="startup-link-row" id="startupTxtRow"><div><strong>Archivo de mantenimiento</strong><p id="startupTxtInfo"></p></div><button type="button" class="btn btn-lime btn-xs" id="startupTxtBtn">Conectar TXT</button></div>
         <div class="startup-link-row" id="startupFolderRow"><div><strong>Carpeta de documentos</strong><p id="startupFolderInfo"></p></div><button type="button" class="btn btn-lime btn-xs" id="startupFolderBtn">Conectar carpeta</button></div>
-        <div class="startup-link-row" id="startupDropboxRow"><div><strong>Dropbox · Copia en la nube</strong><p id="startupDropboxInfo">Conecta Dropbox para consultar tu copia de GEMAO. No se modificará ningún archivo.</p></div><button type="button" class="btn btn-lime btn-xs" id="startupDropboxBtn">Conectar Dropbox</button></div>
+        <div class="startup-link-row" id="startupDropboxRow"><div><strong>Dropbox · Copia en la nube</strong><p id="startupDropboxInfo">Conecta Dropbox para consultar tu copia de GEMAO. No se modificará ningún archivo.</p><pre id="startupDropboxReadResult" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:8px 0 0;padding:9px;border-radius:8px;background:var(--panel, #f3f4ef);font:11px/1.5 ui-monospace,monospace"></pre></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="btn btn-ghost btn-xs" id="startupDropboxReadBtn" disabled>Leer copia de prueba</button><button type="button" class="btn btn-lime btn-xs" id="startupDropboxBtn">Conectar Dropbox</button></div></div>
       </section>
       <section class="view active" id="view-dashboard">
         <div class="view-head">
@@ -789,7 +789,7 @@
 <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
 <noscript><div style="position:fixed;inset:0;z-index:999;background:#F3F1EA;display:grid;place-items:center;padding:24px;text-align:center"><div style="max-width:440px;background:#FFFDF8;border:1px solid #E3E0D5;border-radius:16px;padding:24px;font-family:system-ui,sans-serif;color:#15211B"><div style="font-size:20px;font-weight:800;letter-spacing:.12em;margin-bottom:8px">GEMAO<span style="color:#8EBB2E">.</span></div><h1 style="font-size:18px;margin:0 0 6px">Activa JavaScript para usar GEMAO</h1><p style="font-size:12px;line-height:1.6;color:#7A857D;margin:0 0 8px">Gestión de Mantenimiento por Ordenador</p><p style="font-size:13px;line-height:1.6;color:#637066;margin:0">Esta aplicación funciona íntegramente en tu navegador. No necesita servidor, pero sí JavaScript activado.</p></div></div></noscript>
 
-<!-- Conexión Dropbox: solo autentica y verifica la cuenta; no sincroniza ni sube archivos. -->
+<!-- Dropbox: conexión y lectura de prueba; no sincroniza ni sube archivos. -->
 <script src="js/dropbox.js"></script>
 <!-- Motor antiguo inactivo retirado; se utiliza js/app.js. -->
 <script src="js/app.js"></script>
