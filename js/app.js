@@ -5521,13 +5521,14 @@ async function bkDropboxExploreDocuments(){
   const rootEntries=await api.listFolder('');
   const rootFolder=rootEntries.find(x=>x['.tag']==='folder'&&String(x.name||'').toLowerCase()==='gemao_documentos');
   if(!rootFolder)throw Error('No encuentro la carpeta GEMAO_documentos dentro de Aplicaciones / GEMAO.');
-  const root=rootFolder.path_lower||rootFolder.path_display||'/GEMAO_documentos',queue=[{path:root,depth:0}],files=[],folders=[];let visited=0;
+  const root=rootFolder.path_lower||rootFolder.path_display||'/GEMAO_documentos';
+  const queue=[{path:root,depth:0}],files=[],folders=[];let visited=0;
   while(queue.length){
     const current=queue.shift();
-    if(current.depth>8)continue;
+    if(current.depth>12)continue;
     const entries=await api.listFolder(current.path);
     visited+=entries.length;
-    if(visited>5000)throw Error('La carpeta contiene más de 5.000 elementos. Se detuvo la exploración por seguridad.');
+    if(visited>10000)throw Error('La carpeta contiene más de 10.000 elementos. Se detuvo la exploración por seguridad.');
     for(const entry of entries){
       const path=entry.path_display||entry.path_lower||current.path+'/'+entry.name;
       if(entry['.tag']==='folder'){folders.push({name:entry.name,path,depth:current.depth+1});queue.push({path,depth:current.depth+1});}
@@ -5536,19 +5537,64 @@ async function bkDropboxExploreDocuments(){
   }
   files.sort((a,b)=>a.path.localeCompare(b.path,'es'));
   const total=files.reduce((n,f)=>n+f.size,0);
+
+  // Leer el índice TXT completo en memoria para cotejarlo con los nombres y rutas.
+  const txtEntry=rootEntries.find(x=>x['.tag']==='file'&&String(x.name||'').toLowerCase()==='gemao_mantenimiento.txt');
+  if(!txtEntry)throw Error('He podido recorrer la carpeta, pero no encuentro GEMAO_mantenimiento.txt para cotejar los documentos.');
+  const txtPath=txtEntry.path_lower||txtEntry.path_display;
+  const txtResult=await api.download(txtPath);
+  if(txtResult.blob.size>150*1024*1024)throw Error('El TXT supera el límite de 150 MB.');
+  const checked=await bkInspect(await txtResult.blob.text());
+  const docs=checked.db.documents||[];
+  const clean=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\\/g,'/').toLowerCase().trim().replace(/^\/+|\/+$/g,'').replace(/\s+/g,' ');
+  const base=v=>clean(v).split('/').filter(Boolean).pop()||'';
+  const stem=v=>base(v).replace(/\.[^.]+$/,'');
+  const used=new Set(),matched=[],ambiguous=[],unmatchedDocs=[];
+  for(const d of docs){
+    const route=clean(d.ruta),name=clean(d.nombre),routeBase=base(d.ruta),nameBase=base(d.nombre);
+    let candidates=[];
+    if(route){candidates=files.filter(f=>clean(f.path).endsWith('/'+route)||clean(f.path)===route||clean(f.path).endsWith('/'+route.replace(/^gemao_documentos\//,'')));}
+    if(!candidates.length&&routeBase)candidates=files.filter(f=>base(f.path)===routeBase);
+    if(!candidates.length&&nameBase)candidates=files.filter(f=>base(f.path)===nameBase);
+    if(!candidates.length&&name)candidates=files.filter(f=>stem(f.name)===stem(name));
+    candidates=candidates.filter(f=>!used.has(f.path));
+    if(candidates.length===1){used.add(candidates[0].path);matched.push({doc:d,file:candidates[0],method:route?'ruta/nombre':'nombre'});}
+    else if(candidates.length>1)ambiguous.push({doc:d,files:candidates});
+    else unmatchedDocs.push(d);
+  }
+  const unmatchedFiles=files.filter(f=>!used.has(f.path));
   const lines=[
-    'EXPLORACIÓN DE GEMAO_DOCUMENTOS · SOLO LECTURA',
+    'INVENTARIO Y COTEJO DE GEMAO_DOCUMENTOS · SOLO LECTURA',
     'Carpeta: '+root,
-    'Subcarpetas encontradas: '+folders.length,
+    'TXT utilizado: '+(txtResult.metadata.name||txtEntry.name),
+    'Registros documentales en TXT: '+docs.length,
+    'Subcarpetas recorridas: '+folders.length,
     'Archivos encontrados: '+files.length,
     'Tamaño total: '+total.toLocaleString(LOCALE)+' bytes',
     '',
-    'ARCHIVOS'
+    'RESULTADO DEL COTEJO',
+    'Coincidencias únicas: '+matched.length,
+    'Registros con varias coincidencias posibles: '+ambiguous.length,
+    'Registros sin archivo localizado: '+unmatchedDocs.length,
+    'Archivos sin asociar a un registro: '+unmatchedFiles.length,
+    '',
+    'COINCIDENCIAS ÚNICAS'
   ];
-  if(!files.length)lines.push('No se han encontrado archivos dentro de GEMAO_documentos.');
-  else for(const f of files)lines.push(f.path+' · '+f.size.toLocaleString(LOCALE)+' bytes'+(f.modified?' · '+f.modified:''));
-  lines.push('','No se ha descargado, modificado ni eliminado ningún archivo.');
-  return {report:lines.join('\n'),files,folders,total};
+  if(!matched.length)lines.push('No se han confirmado coincidencias únicas.');
+  else matched.forEach(x=>lines.push('OK · '+(x.doc.nombre||x.doc.id)+' → '+x.file.path));
+  lines.push('','COINCIDENCIAS AMBIGUAS');
+  if(!ambiguous.length)lines.push('Ninguna.');
+  else ambiguous.forEach(x=>{lines.push('? · '+(x.doc.nombre||x.doc.id));x.files.forEach(f=>lines.push('   - '+f.path));});
+  lines.push('','REGISTROS SIN ARCHIVO');
+  if(!unmatchedDocs.length)lines.push('Ninguno.');
+  else unmatchedDocs.forEach(d=>lines.push('FALTA · '+(d.nombre||d.id)+' · ruta: '+(d.ruta||'sin ruta')));
+  lines.push('','ARCHIVOS SIN ASOCIAR');
+  if(!unmatchedFiles.length)lines.push('Ninguno.');
+  else unmatchedFiles.forEach(f=>lines.push('SIN REGISTRO · '+f.path+' · '+f.size.toLocaleString(LOCALE)+' bytes'));
+  lines.push('','La búsqueda ha recorrido también todas las subcarpetas, sin reorganizarlas.');
+  lines.push('No se han descargado los documentos, ni modificado, movido o eliminado archivos de Dropbox.');
+  lines.push('Las coincidencias se basan en ruta y nombre; las ambiguas requieren revisión manual.');
+  return {report:lines.join('\n'),files,folders,total,docs,matched,ambiguous,unmatchedDocs,unmatchedFiles};
 }
 function bkRestoreModal(){const f=pmShell('bkRestoreForm','Comprobar o restaurar una copia','La revisión no modifica los datos.',`<div class="field"><label>Archivo de copia portátil JSON o TXT general<input class="input" type="file" name="backup" accept=".json,.txt,application/json,text/plain"></label></div><div class="pm-inline-actions"><button class="btn btn-ghost" type="button" id="bkDropboxRead">Leer GEMAO_mantenimiento.txt desde Dropbox</button><button class="btn btn-ghost" type="button" id="bkDropboxExplore">Explorar GEMAO_documentos</button></div><pre id="bkDropboxStatus" class="hint" role="status" aria-live="polite" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre><p class="hint">Se comprobará el contenido antes de mostrar la restauración. SHA-256 detecta cambios accidentales; no demuestra autoría ni cifra los datos.</p>`,'Comprobar archivo');const cloud=f.querySelector('#bkDropboxRead'),explore=f.querySelector('#bkDropboxExplore'),status=f.querySelector('#bkDropboxStatus');cloud.addEventListener('click',async()=>{cloud.disabled=true;status.textContent='Buscando y leyendo el archivo en Dropbox…';try{const result=await bkDropboxRead();status.textContent=result.kind==='full'?'Copia completa comprobada. Revisa la ventana de resumen antes de decidir.':'Archivo parcial de mantenimiento revisado. No se ha restaurado nada.';}catch(error){status.textContent=error.message;}finally{cloud.disabled=false;}});explore.addEventListener('click',async()=>{explore.disabled=true;status.textContent='Explorando carpetas y nombres de archivo. Solo se leerán metadatos…';try{const result=await bkDropboxExploreDocuments();status.textContent=result.report;}catch(error){status.textContent='NO SE HA COMPLETADO LA EXPLORACIÓN\n'+error.message+'\nNo se han descargado ni modificado archivos.';}finally{explore.disabled=false;}});f.onsubmit=async e=>{e.preventDefault();const file=f.elements.backup.files[0];if(!file)return pmError('Selecciona una copia.');if(file.size>150*1024*1024)return pmError('Máximo 150 MB.');const button=f.querySelector('[type=submit]');button.disabled=true;try{const p=await bkInspect(await file.text());if(f.isConnected)bkReview(p,file.name);}catch(error){pmError(error.message)}finally{button.disabled=false}};}
 function bkReview(p,name){const db=p.db;const f=pmShell('bkReviewForm','Copia comprobada · revisar restauración',name,`<p><strong>${esc(p.type)}</strong></p><p>${db.machines.length} máquinas · ${db.spares.length} artículos · ${db.parts.length} partes · ${db.scheduled.plans.length} planes · ${db.scheduled.records.length} realizaciones.</p><p>${p.blobs.size} adjuntos incluidos · <strong>${p.missing.length} ausentes</strong>.</p>${p.missing.length?'<details><summary>Ver archivos no incluidos</summary><ul>'+p.missing.map(m=>'<li>'+esc(m.name)+'</li>').join('')+'</ul></details>':''}<div class="pm-notice warn">Restaurar REEMPLAZA los datos locales. No combina ni suma existencias. Los archivos del PC no se modifican. Los adjuntos incluidos se recuperan en este navegador; los ausentes deberán recuperarse de sus originales. Se desconectan el TXT y la carpeta para no sobrescribirlos.</div><label class="wa-check"><input type="checkbox" name="saved">He guardado una copia externa de los datos y documentos actuales.</label><label class="wa-check"><input type="checkbox" name="replace">Entiendo que se reemplazan los datos locales${p.missing.length?' y que faltan adjuntos':''}.</label><p class="hint">Puedes cerrar ahora: comprobar la copia no obliga a restaurarla. Tras restaurar, revisa los datos y adjuntos antes de reconectar archivos o borrar copias.</p>`,'Restaurar esta copia');let busy=false;f.onsubmit=async e=>{e.preventDefault();if(busy)return;if(!f.elements.saved.checked||!f.elements.replace.checked)return pmError('Confirma las dos advertencias antes de reemplazar datos.');busy=true;f.querySelector('[type=submit]').disabled=true;try{await bkRestore(p);closeModal();switchView('database');toast('Copia restaurada','Comprueba los datos y adjuntos antes de reconectar el TXT y la carpeta.','ok');}catch(error){pmError(error.message)}finally{busy=false;if(f.isConnected)f.querySelector('[type=submit]').disabled=false}};}
