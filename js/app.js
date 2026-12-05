@@ -5530,9 +5530,10 @@ async function bkDropboxExploreDocuments(){
     visited+=entries.length;
     if(visited>10000)throw Error('La carpeta contiene más de 10.000 elementos. Se detuvo la exploración por seguridad.');
     for(const entry of entries){
-      const path=entry.path_display||entry.path_lower||current.path+'/'+entry.name;
-      if(entry['.tag']==='folder'){folders.push({name:entry.name,path,depth:current.depth+1});queue.push({path,depth:current.depth+1});}
-      else if(entry['.tag']==='file')files.push({name:entry.name,path,size:Number(entry.size)||0,modified:entry.server_modified||''});
+      // Dropbox: usar siempre la ruta canónica path_lower; path_display puede variar en mayúsculas/Unicode.
+      const path=entry.path_lower||entry.path_display||current.path+'/'+entry.name;
+      if(entry['.tag']==='folder'){folders.push({name:entry.name,path,displayPath:entry.path_display||path,depth:current.depth+1});queue.push({path,depth:current.depth+1});}
+      else if(entry['.tag']==='file')files.push({id:entry.id||'',name:entry.name,path,displayPath:entry.path_display||path,size:Number(entry.size)||0,modified:entry.server_modified||''});
     }
   }
   files.sort((a,b)=>a.path.localeCompare(b.path,'es'));
@@ -5581,7 +5582,7 @@ async function bkDropboxExploreDocuments(){
     'COINCIDENCIAS ÚNICAS'
   ];
   if(!matched.length)lines.push('No se han confirmado coincidencias únicas.');
-  else matched.forEach(x=>lines.push('OK · '+(x.doc.nombre||x.doc.id)+' → '+x.file.path));
+  else matched.forEach(x=>lines.push('OK · '+(x.doc.nombre||x.doc.id)+' → '+x.file.path+(x.file.displayPath&&x.file.displayPath!==x.file.path?' · visible: '+x.file.displayPath:'')));
   lines.push('','COINCIDENCIAS AMBIGUAS');
   if(!ambiguous.length)lines.push('Ninguna.');
   else ambiguous.forEach(x=>{lines.push('? · '+(x.doc.nombre||x.doc.id));x.files.forEach(f=>lines.push('   - '+f.path));});
@@ -5628,7 +5629,18 @@ async function bkDropboxRecoverDocuments(statusNode,button){
     if(staged&&staged.path===file.path&&Number(staged.size)===Number(file.size)&&staged.blob instanceof Blob&&staged.blob.size===Number(file.size)){
       alreadyStaged++;
     }else{
-      const result=await api.download(file.path);
+      let result;
+      try {
+        // Primera opción: ruta canónica en minúsculas devuelta por Dropbox.
+        result=await api.download(file.path);
+      } catch(pathError) {
+        // Si Dropbox devuelve 409 para la ruta, intentar el identificador inmutable del archivo.
+        if(!file.id) throw pathError;
+        try { result=await api.download(file.id); }
+        catch(idError) {
+          throw new Error('Ruta: '+file.path+' · '+pathError.message+' · ID Dropbox: '+file.id+' · '+idError.message);
+        }
+      }
       const expected=Number(result.metadata?.size??file.size);
       if(!(result.blob instanceof Blob)||result.blob.size!==Number(file.size)||result.blob.size!==expected){
         errors.push(file.path+' · tamaño no coincide (esperado '+file.size+', descargado '+(result.blob?.size??'desconocido')+').');
