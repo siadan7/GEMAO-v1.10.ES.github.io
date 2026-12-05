@@ -113,6 +113,28 @@
     if (!response.ok) throw new Error(`No se pudo descargar ${path} (${response.status}).`);
     return {blob:await response.blob(), metadata:JSON.parse(response.headers.get('Dropbox-API-Result') || '{}')};
   }
+
+  // Prueba estrictamente de lectura: localiza y descarga en memoria el TXT de prueba.
+  // No guarda nada en GEMAO ni modifica archivos de Dropbox.
+  async function readTestFile() {
+    const entries = await listFolder('');
+    const file = entries.find(item => item['.tag'] === 'file' &&
+      String(item.name || '').toLowerCase() === 'gemao_mantenimiento.txt');
+    if (!file) throw new Error('No encuentro GEMAO_mantenimiento.txt en la carpeta de aplicaciones de GEMAO.');
+    const path = file.path_lower || file.path_display || file.id;
+    const result = await download(path);
+    const content = await result.blob.text();
+    const preview = content.length > 700 ? content.slice(0, 700) + '\n… (vista previa limitada)' : content;
+    const output = document.getElementById('startupDropboxReadResult');
+    if (output) {
+      output.hidden = false;
+      output.textContent = `Archivo encontrado: ${result.metadata.name || file.name}\n` +
+        `Tamaño: ${Number(result.metadata.size ?? file.size ?? result.blob.size).toLocaleString('es-ES')} bytes\n` +
+        `Modificado: ${result.metadata.server_modified || file.server_modified || 'fecha no disponible'}\n\n` +
+        `Vista previa (solo lectura):\n${preview}`;
+    }
+    return {metadata:result.metadata, size:result.blob.size, preview};
+  }
   async function upload(path, blob, mode = 'overwrite') {
     const bearer = await token();
     const response = await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:`Bearer ${bearer}`,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path,mode,autorename:false,mute:true})},body:blob});
@@ -133,6 +155,8 @@
   function updateUI() {
     const connected = Boolean(getRefreshToken());
     button(connected ? 'Comprobar Dropbox' : 'Conectar Dropbox');
+    const readBtn = document.getElementById('startupDropboxReadBtn');
+    if (readBtn) readBtn.disabled = !connected;
     if (connected) status('Cuenta Dropbox autorizada en este dispositivo. Pulsa «Comprobar Dropbox» para verificar el acceso.');
     else status('Conecta tu cuenta Dropbox para continuar con la configuración.');
   }
@@ -144,6 +168,8 @@
       const name = info.name?.display_name || info.email || 'tu cuenta';
       status(`Conexión correcta con Dropbox: ${name}. Aún no se ha modificado ni subido ningún archivo.`, 'success');
       button('Dropbox conectado');
+      const readBtn = document.getElementById('startupDropboxReadBtn');
+      if (readBtn) readBtn.disabled = false;
       document.dispatchEvent(new CustomEvent('gemao:dropbox-ready',{detail:{account:info}}));
       return info;
     } catch (e) {
@@ -159,12 +185,25 @@
         else { button('Abriendo Dropbox…',true); await connect(); }
       } catch (e) { status(e.message,'error'); button('Conectar Dropbox'); }
     });
+    const readBtn = document.getElementById('startupDropboxReadBtn');
+    if (readBtn) readBtn.addEventListener('click', async () => {
+      const output = document.getElementById('startupDropboxReadResult');
+      readBtn.disabled = true; readBtn.textContent = 'Leyendo…';
+      if (output) { output.hidden = false; output.textContent = 'Buscando GEMAO_mantenimiento.txt en Dropbox…'; }
+      try {
+        await readTestFile();
+      } catch (e) {
+        if (output) output.textContent = `No se pudo leer el archivo: ${e.message}`;
+      } finally {
+        readBtn.disabled = false; readBtn.textContent = 'Leer copia de prueba';
+      }
+    });
     try {
       const returned = await handleOAuthReturn();
       if (returned) await verify(); else updateUI();
     } catch (e) { status(e.message,'error'); button('Conectar Dropbox'); }
   }
 
-  window.GEMAODropbox = {connect,token,api,currentAccount,listFolder,download,upload,createFolder,disconnect,get connected(){return Boolean(getRefreshToken());},get account(){return account;}};
+  window.GEMAODropbox = {connect,token,api,currentAccount,listFolder,download,readTestFile,upload,createFolder,disconnect,get connected(){return Boolean(getRefreshToken());},get account(){return account;}};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
 })();
